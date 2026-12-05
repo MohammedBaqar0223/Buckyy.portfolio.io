@@ -1,196 +1,911 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="styles.css">
-        <title>Portfolio</title>
-    </head>
-        <body class="body"> 
-            <header class="app-header">
-                <div >
-                    <a href="#home"><h2 class="app-bar-text">Mohammed Baqar</h2></a>
-                </div>
-                <div class="button-container"><!--button class-->
-                    <a href="#work" class="i-button">Work</a>
-                    <a href="#skills" class="i-button">Skills</a>
-                    <a href="#about" class="i-button">About</a>
-                    <a href="#contact" class="i-button">Contact</a>
-                </div>
-            </header>
-            <section class="sec1" id="home">
-                <div class="cont1">
-                    <img src="me.jpeg" alt="Portfolio Image" class="portfolio-image">
-                </div>
-                <div class="cont2"> 
-                    <h1 class="hello">Hello, I'm </h1>
-                    <h1 class="name">Mohammed Baqar</h1>
-                    <h2 class="det">AI Engineer in Progress</h2>
-                    <h3 class="desc">I'm an Information Technology student passionate about Artificial Intelligence, Flutter development and building real-world projects.</h3>
-                    <div class="hero-buttons">
-                        <a href="assets/Resume.pdf"
-                        download="Resume.pdf" class="download-button">Download Resume</a>
-                        <a href="https://github.com/MohammedBaqar0223" target="_blank">
-                            <button class="view-button">View Work</button>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Mohammed Baqar — AI & Software Developer Intern portfolio featuring QLoRA LLM fine-tuning (Qwen2.5, Llama-3.2), RAG applications, FastAPI/Flask backends, and Flutter apps.">
+    <title>Mohammed Baqar | AI &amp; Software Developer Intern Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Top Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Ambient Background Layer -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-orb orb-cyan"></div>
+        <div class="ambient-orb orb-indigo"></div>
+        <div class="ambient-grid"></div>
+    </div>
+
+    <!-- Sticky Glass Header -->
+    <header class="app-header" id="siteHeader">
+        <div class="container nav-inner">
+            <a href="#home" class="brand-logo" aria-label="Mohammed Baqar Home">
+                <span class="brand-mark">MB</span>
+                <span class="brand-text">Mohammed Baqar</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+                <a href="#work" class="nav-link active">Projects</a>
+                <a href="#sandbox" class="nav-link">AI Demo</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#about" class="nav-link">Leadership &amp; Education</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="https://huggingface.co/MohBaq" target="_blank" rel="noopener noreferrer"
+                    class="icon-btn" title="Hugging Face Profile" aria-label="Hugging Face Profile">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <circle cx="9" cy="10" r="1" fill="currentColor"></circle>
+                        <circle cx="15" cy="10" r="1" fill="currentColor"></circle>
+                        <path d="M8.5 14.5c1 1.5 2.2 2 3.5 2s2.5-.5 3.5-2"></path>
+                    </svg>
+                </a>
+                <a href="https://github.com/MohammedBaqar0223" target="_blank" rel="noopener noreferrer"
+                    class="icon-btn" title="GitHub Profile" aria-label="GitHub Profile">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+                    </svg>
+                </a>
+                <a href="assets/Resume.pdf" download="Mohammed_Baqar_Resume.pdf" class="btn btn-sm btn-primary">
+                    <span>Resume</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero-section" id="home">
+            <div class="container hero-grid">
+                <div class="hero-content reveal">
+                    <div class="availability-pill">
+                        <span class="pulse-dot"></span>
+                        <span>Open to AI, Full-Stack &amp; Software Developer Internships • Bengaluru</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Hi, I'm <span class="gradient-text">Mohammed Baqar</span>
+                    </h1>
+
+                    <div class="role-line">
+                        <span class="role-prefix">AI &amp; Software Dev Intern —</span>
+                        <span class="typewriter-text" id="typewriterText">Fine-Tuning Open-Source LLMs</span>
+                        <span class="typewriter-cursor" aria-hidden="true">|</span>
+                    </div>
+
+                    <p class="hero-description">
+                        Information Technology undergraduate (<strong>Third year, 8.7 CGPA</strong>) seeking an
+                        <strong>AI, Full-Stack, or Software Developer internship</strong>. Experienced in
+                        <strong>fine-tuning open-source LLMs</strong> (Qwen2.5, Llama-3.2 with QLoRA), building
+                        <strong>RAG &amp; tool-calling pipelines</strong>, and shipping full-stack applications with
+                        <strong>FastAPI, Flask, Flutter, SQLite, and MySQL</strong>.
+                    </p>
+
+                    <div class="hero-cta-group">
+                        <a href="#work" class="btn btn-primary btn-lg">
+                            <span>View Projects</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                        <a href="assets/Resume.pdf" download="Mohammed_Baqar_Resume.pdf"
+                            class="btn btn-secondary btn-lg">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                            </svg>
+                            <span>Download Resume</span>
+                        </a>
+                        <button type="button" class="btn btn-ghost btn-lg copy-email-btn"
+                            data-email="mohammedbaqar9658@gmail.com">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span class="copy-label">Copy Email</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-social-strip">
+                        <a href="https://github.com/MohammedBaqar0223" target="_blank" rel="noopener noreferrer"
+                            class="social-chip">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+                            </svg>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://huggingface.co/MohBaq" target="_blank" rel="noopener noreferrer"
+                            class="social-chip">
+                            <span class="hf-emoji" aria-hidden="true">🤗</span>
+                            <span>Hugging Face</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/mohammedbaqar/" target="_blank" rel="noopener noreferrer"
+                            class="social-chip">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                <rect x="2" y="9" width="4" height="12" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg>
+                            <span>LinkedIn</span>
                         </a>
                     </div>
-                <!-- icons --><p class="social">
-                    <a href="https://www.linkedin.com/in/mohammedbaqar/" target="_blank" rel="noopener noreferrer">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-                        <rect x="2" y="9" width="4" height="12"/>
-                        <circle cx="4" cy="4" r="2"/>
-                        </svg>
-                    </a>
-                    <a href="https://github.com/MohammedBaqar0223" target="_blank" rel="noopener noreferrer">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>
-                        </svg>
-                    </a>
-                    </p>
                 </div>
-            </section>
-            <section class="sec2" id="about">
-                <div class="cont3">
-                    <h1>About Me</h1>
-                </div>
-                <div class="cont4">
-                <img src="web2.png" alt="Portfolio Image" class="portfolio-image">
-                <div class="about-content">
-                    <p class="about-text">
-                        I'm an Information Technology student focused on Artificial Intelligence and software engineering. I enjoy building AI-powered applications that combine LLMs, RAG, APIs and modern interfaces.
-                    </p>
-                    <p class="about-text">
-                         🎓 Information Technology
-                    </p>
-                    <p class="about-text">
-                        🤖 AI / ML
-                    </p>
-                    <p class="about-text">
-                        💻 Fine Tuning LLM's
-                    </p>
-                    <p class="about-text">
-                        📱 Flutter
-                    </p>
-                    <p class="about-text">
-                        🧠 RAG & LLM Applications
-                    </p>
+
+                <div class="hero-visual reveal">
+                    <div class="portrait-frame">
+                        <div class="portrait-ring" aria-hidden="true"></div>
+                        <img src="me.jpeg" alt="Mohammed Baqar Portrait" class="portrait-img">
+
+                        <div class="floating-badge badge-top-right">
+                            <span class="badge-icon">⚡</span>
+                            <div>
+                                <div class="badge-title">98.9% Field Acc</div>
+                                <div class="badge-sub">Qwen2.5-3B 4-bit QLoRA</div>
+                            </div>
+                        </div>
+
+                        <div class="floating-badge badge-bottom-left">
+                            <span class="badge-icon">🤗</span>
+                            <div>
+                                <div class="badge-title">Open QLoRA Weights</div>
+                                <div class="badge-sub">Llama-3.2 &amp; Qwen2.5</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            </section>
-            <section class="sec3" id="skills">
-                <div class="cont5">
-                    <h1 class="heading">Skills</h1>
+
+            <!-- Recruiter Quick-Scan Metrics Strip -->
+            <div class="container">
+                <div class="metrics-bar reveal">
+                    <div class="metric-item">
+                        <div class="metric-value"><span class="counter" data-target="98.9" data-decimals="1">0</span>%</div>
+                        <div class="metric-label">Mean Field Accuracy (Support Ticket Triage)</div>
+                    </div>
+                    <div class="metric-divider"></div>
+                    <div class="metric-item">
+                        <div class="metric-value"><span class="counter" data-target="100" data-decimals="0">0</span>%</div>
+                        <div class="metric-label">Valid JSON Output Across Evaluations</div>
+                    </div>
+                    <div class="metric-divider"></div>
+                    <div class="metric-item">
+                        <div class="metric-value"><span class="counter" data-target="1445" data-decimals="0">0</span></div>
+                        <div class="metric-label">English &amp; Hinglish Tickets Audited</div>
+                    </div>
+                    <div class="metric-divider"></div>
+                    <div class="metric-item">
+                        <div class="metric-value"><span class="counter" data-target="8.7" data-decimals="1">0</span></div>
+                        <div class="metric-label">B.Tech IT CGPA • CMR University</div>
+                    </div>
                 </div>
-                <div class="cont6">
-                    <div class="small-box">
-                        <h3>Frontend Development</h3>
-                        <div class="skill-list">
-                            <span class="skill-pill">HTML</span>
-                            <span class="skill-pill">CSS</span>
-                            <span class="skill-pill">React</span>
+            </div>
+        </section>
+
+        <!-- FEATURED PROJECTS SECTION (Exact 6 Resume Projects) -->
+        <section class="section" id="work">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Projects</span>
+                    <h2 class="section-title">AI, LLM &amp; Full-Stack Projects</h2>
+                    <p class="section-subtitle">
+                        Open-source LLM fine-tuning with QLoRA, grounded RAG assistants, tool-calling agents, and
+                        full-stack web &amp; mobile applications.
+                    </p>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="filter-tabs reveal" role="tablist" aria-label="Filter projects by category">
+                    <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All Projects
+                        <span class="tab-count">8</span></button>
+                    <button class="filter-tab" data-filter="llm" role="tab" aria-selected="false">LLM Fine-Tuning
+                        <span class="tab-count">2</span></button>
+                    <button class="filter-tab" data-filter="rag" role="tab" aria-selected="false">RAG Systems
+                        <span class="tab-count">2</span></button>
+                    <button class="filter-tab" data-filter="agents" role="tab" aria-selected="false">Tool Calling &amp;
+                        Voice AI <span class="tab-count">2</span></button>
+                    <button class="filter-tab" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack
+                        &amp; Mobile <span class="tab-count">2</span></button>
+                </div>
+
+                <div class="projects-grid" id="projectsGrid">
+                    <!-- 1: Support Ticket Triage (GitHub: Nimbus_Pay) -->
+                    <article class="project-card featured-card spotlight-card reveal" data-category="llm">
+                        <div class="card-top-bar">
+                            <span class="project-badge badge-featured">★ Fine-Tuned LLM • GitHub</span>
+                            <span class="model-tag">Qwen2.5-3B-Instruct</span>
                         </div>
-                        <!-- <p class="box-text">HTML,CSS,React</p> -->
-                        <img src="webby.png" alt="Frontend Image" class="card-image"></img>
-                    </div>
-                    <div class="small-box">
-                        <h3>Mobile Development</h3>
-                        <div class="skill-list">
-                            <span class="skill-pill">Flutter</span>
-                            <span class="skill-pill">Dart</span>
-                            <span class="skill-pill">Firebase</span>
+
+                        <h3 class="project-title">Support Ticket Triage</h3>
+                        <p class="project-summary">
+                            Fine-tuned <strong>Qwen2.5-3B-Instruct</strong> using <strong>4-bit QLoRA</strong> on
+                            <strong>1,420 audited English/Hinglish</strong> support tickets, achieving 93.5% exact
+                            match, 98.9% mean field accuracy, and 100% valid JSON. Audited 1,445 tickets, resolving 145
+                            data inconsistencies, and published adapter weights on GitHub.
+                        </p>
+
+                        <div class="benchmark-grid">
+                            <div class="benchmark-chip">
+                                <span class="bench-num">93.5%</span>
+                                <span class="bench-lbl">Exact Match</span>
+                            </div>
+                            <div class="benchmark-chip">
+                                <span class="bench-num">98.9%</span>
+                                <span class="bench-lbl">Mean Field Acc</span>
+                            </div>
+                            <div class="benchmark-chip">
+                                <span class="bench-num">100%</span>
+                                <span class="bench-lbl">Valid JSON</span>
+                            </div>
                         </div>
-                        <img src="webL.png" alt="Mobile Image" class="card-image"></img>
-                    </div>
-                    <div class="small-box">
-                        <h3>AI/ML</h3>
-                        <div class="skill-list">
-                            <span class="skill-pill">Python</span>
-                            <span class="skill-pill">RAG</span>
-                            <span class="skill-pill">Transformers</span>
-                            <span class="skill-pill">LSTM</span>
+
+                        <div class="tech-pills">
+                            <span>Qwen2.5-3B-Instruct</span>
+                            <span>4-bit QLoRA</span>
+                            <span>Hugging Face</span>
+                            <span>English/Hinglish</span>
+                            <span>JSON Evaluation</span>
                         </div>
-                        <img src="ss.jpg" alt="AI/ML Image" class="card-image"></img>
+
+                        <div class="card-footer">
+                            <a href="https://github.com/MohammedBaqar0223/Nimbus_Pay" target="_blank"
+                                rel="noopener noreferrer" class="card-link primary-link">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+                                </svg>
+                                <span>Adapter Weights on GitHub</span>
+                            </a>
+                            <button type="button" class="card-link demo-trigger" data-demo="triage">
+                                <span>Try Sample Output →</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 2: LLM Price Prediction System (Hugging Face) -->
+                    <article class="project-card featured-card spotlight-card reveal" data-category="llm">
+                        <div class="card-top-bar">
+                            <span class="project-badge badge-hf">🤗 Published on Hugging Face</span>
+                            <span class="model-tag">Llama-3.2-3B</span>
+                        </div>
+
+                        <h3 class="project-title">LLM Price Prediction System</h3>
+                        <p class="project-summary">
+                            Fine-tuned <strong>Llama-3.2-3B</strong> using <strong>QLoRA</strong> on curated product
+                            titles and descriptions to predict item pricing. Published the trained adapter weights on
+                            Hugging Face and evaluated inference accuracy against baseline models.
+                        </p>
+
+                        <div class="benchmark-grid">
+                            <div class="benchmark-chip">
+                                <span class="bench-num">Llama-3.2</span>
+                                <span class="bench-lbl">3B Base Model</span>
+                            </div>
+                            <div class="benchmark-chip">
+                                <span class="bench-num">QLoRA</span>
+                                <span class="bench-lbl">Trained Adapter</span>
+                            </div>
+                            <div class="benchmark-chip">
+                                <span class="bench-num">HF Hub</span>
+                                <span class="bench-lbl">Published Weights</span>
+                            </div>
+                        </div>
+
+                        <div class="tech-pills">
+                            <span>Llama-3.2-3B</span>
+                            <span>QLoRA</span>
+                            <span>Hugging Face</span>
+                            <span>Model Evaluation</span>
+                            <span>Python</span>
+                        </div>
+
+                        <div class="card-footer">
+                            <a href="https://huggingface.co/MohBaq/pristy-2026-11-08_03.03.26" target="_blank"
+                                rel="noopener noreferrer" class="card-link primary-link">
+                                <span aria-hidden="true">🤗</span>
+                                <span>View Adapter on Hugging Face</span>
+                            </a>
+                            <button type="button" class="card-link demo-trigger" data-demo="pricing">
+                                <span>Try Sample Output →</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 3: RAG Course Assistant -->
+                    <article class="project-card spotlight-card reveal" data-category="rag">
+                        <div class="card-top-bar">
+                            <span class="project-badge">RAG Study Assistant</span>
+                        </div>
+                        <h3 class="project-title">RAG Course Assistant</h3>
+                        <p class="project-summary">
+                            Built a RAG study assistant that answers strictly from professor-provided course PDFs, so
+                            students no longer rely on generic chatbots that go off-topic during exam prep.
+                        </p>
+                        <div class="tech-pills">
+                            <span>Python</span>
+                            <span>RAG</span>
+                            <span>PDF Extraction</span>
+                            <span>Text Chunking</span>
+                            <span>Sentence Transformers</span>
+                            <span>ChromaDB</span>
+                            <span>Gemini</span>
+                            <span>Gradio</span>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/MohammedBaqar0223/Course_Assistant" target="_blank"
+                                rel="noopener noreferrer" class="card-link">
+                                <span>View on GitHub</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 4: Insurellm Insurance Assistant -->
+                    <article class="project-card spotlight-card reveal" data-category="rag">
+                        <div class="card-top-bar">
+                            <span class="project-badge">Document Search &amp; RAG</span>
+                        </div>
+                        <h3 class="project-title">Insurellm Insurance Assistant</h3>
+                        <p class="project-summary">
+                            Configured <strong>LangChain</strong> and <strong>all-MiniLM-L6-v2</strong> embeddings to
+                            search insurance documents in <strong>ChromaDB</strong>. Integrated retrieved context with
+                            Gemini and a Gradio chat interface for grounded document-based answers.
+                        </p>
+                        <div class="tech-pills">
+                            <span>LangChain</span>
+                            <span>all-MiniLM-L6-v2</span>
+                            <span>ChromaDB</span>
+                            <span>Gemini</span>
+                            <span>Gradio</span>
+                            <span>Semantic Search</span>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/MohammedBaqar0223/Insurellm" target="_blank"
+                                rel="noopener noreferrer" class="card-link">
+                                <span>View on GitHub</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 5: FlightAI Flight Price Assistant -->
+                    <article class="project-card spotlight-card reveal" data-category="agents">
+                        <div class="card-top-bar">
+                            <span class="project-badge">Tool Calling &amp; SQL</span>
+                        </div>
+                        <h3 class="project-title">FlightAI Flight Price Assistant</h3>
+                        <p class="project-summary">
+                            Enabled destination-specific ticket-price lookups through <strong>LLM function
+                                calling</strong> and <strong>SQLite</strong> queries. Combined Python, Gemini, and
+                            Gradio to present database-backed answers in a conversational interface.
+                        </p>
+                        <div class="tech-pills">
+                            <span>Python</span>
+                            <span>Tool Calling</span>
+                            <span>SQLite</span>
+                            <span>Gemini</span>
+                            <span>Gradio</span>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/MohammedBaqar0223/FlightAI" target="_blank"
+                                rel="noopener noreferrer" class="card-link">
+                                <span>View on GitHub</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 6: Luna AI Voice Assistant -->
+                    <article class="project-card spotlight-card reveal" data-category="agents">
+                        <div class="card-top-bar">
+                            <span class="project-badge">Local LLM &amp; Voice AI</span>
+                        </div>
+                        <h3 class="project-title">Luna AI Voice Assistant</h3>
+                        <p class="project-summary">
+                            Created a voice assistant with speech recognition, local <strong>Llama 3.2</strong>
+                            inference through <strong>Ollama</strong>, and text-to-speech. Connected 2 external APIs,
+                            <strong>NASA</strong> and <strong>Weatherstack</strong>, for astronomy and weather requests.
+                        </p>
+                        <div class="tech-pills">
+                            <span>Python</span>
+                            <span>Ollama (Llama 3.2)</span>
+                            <span>SpeechRecognition</span>
+                            <span>Text-to-Speech</span>
+                            <span>REST API Integration</span>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/MohammedBaqar0223/Luna_s2" target="_blank"
+                                rel="noopener noreferrer" class="card-link">
+                                <span>View on GitHub</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 7: Artisan Product Catalog and Pricing Assistant -->
+                    <article class="project-card spotlight-card reveal" data-category="fullstack">
+                        <div class="card-top-bar">
+                            <span class="project-badge">Flutter + FastAPI</span>
+                        </div>
+                        <h3 class="project-title">Artisan Product Catalog &amp; Pricing Assistant</h3>
+                        <p class="project-summary">
+                            Developed a <strong>Flutter</strong> client backed by a <strong>FastAPI</strong> and
+                            <strong>SQLite</strong> REST API. Implemented full CRUD product creation, listing, editing,
+                            image uploads, inventory quantity tracking, and a dedicated pricing endpoint.
+                        </p>
+                        <div class="tech-pills">
+                            <span>Flutter</span>
+                            <span>FastAPI</span>
+                            <span>SQLite</span>
+                            <span>Python</span>
+                            <span>REST API</span>
+                            <span>Image Uploads</span>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/MohammedBaqar0223?tab=repositories" target="_blank"
+                                rel="noopener noreferrer" class="card-link">
+                                <span>View on GitHub</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- 8: Water Usage and Micro Energy Tracking -->
+                    <article class="project-card spotlight-card reveal" data-category="fullstack">
+                        <div class="card-top-bar">
+                            <span class="project-badge">Flask + MySQL</span>
+                        </div>
+                        <h3 class="project-title">Water Usage &amp; Micro Energy Tracking</h3>
+                        <p class="project-summary">
+                            Built a <strong>Flask</strong> and <strong>MySQL</strong> web application to record and
+                            monitor household water usage. Modeled normalized household entities and timestamped usage
+                            records enforced via primary keys and foreign-key relationships.
+                        </p>
+                        <div class="tech-pills">
+                            <span>Flask</span>
+                            <span>MySQL</span>
+                            <span>SQL</span>
+                            <span>Python</span>
+                            <span>Relational Modeling</span>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/MohammedBaqar0223?tab=repositories" target="_blank"
+                                rel="noopener noreferrer" class="card-link">
+                                <span>View on GitHub</span>
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="more-work-row reveal">
+                    <a href="https://github.com/MohammedBaqar0223?tab=repositories" target="_blank"
+                        rel="noopener noreferrer" class="btn btn-secondary">
+                        <span>Browse All Repositories on GitHub</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE FINE-TUNED MODEL SHOWCASE / SANDBOX -->
+        <section class="section sandbox-section" id="sandbox">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Interactive Model Preview</span>
+                    <h2 class="section-title">Inspect My Fine-Tuned LLMs in Action</h2>
+                    <p class="section-subtitle">
+                        Test sample English/Hinglish support tickets and curated product descriptions to preview the
+                        structured outputs produced by my QLoRA adapters.
+                    </p>
+                </div>
+
+                <div class="sandbox-shell reveal">
+                    <div class="sandbox-tabs" role="tablist">
+                        <button type="button" class="sandbox-tab active" data-model="triage" role="tab"
+                            aria-selected="true">
+                            <span class="status-dot"></span>
+                            <span>Qwen2.5-3B • Support Ticket Triage</span>
+                        </button>
+                        <button type="button" class="sandbox-tab" data-model="pricing" role="tab"
+                            aria-selected="false">
+                            <span class="status-dot hf-dot"></span>
+                            <span>Llama-3.2-3B • LLM Price Prediction</span>
+                        </button>
                     </div>
 
-                </div>
-            </section>
-            <section class="sec4" id="work">
-                <div class="cont5">
-                    <h1 class="heading">Projects</h1>
-                </div>
-                <div class="cont6">
-                    <div class="small-box"><h3>Smart Air Purifier</h3>
-                        <a href="https://github.com/MohammedBaqar0223/Smart-Air-Purifier-SORA-TYPE-1-" target="_blank">
-                            <p class="box-text">
-                                IoT based air quality monitoring system using ESP32 and sensors.<br>Tech Stack:<br>
-                                ESP32 • Sensors • IoT • Embedded C
-                            </p>
-                        </a>
-                    </div>
-                    <div class="small-box"><h3>RAG Based FlightAI</h3>
-                        <a href="https://github.com/MohammedBaqar0223/FlightAI" target="_blank">
-                            <p class="box-text">
-                                RAG-based airline assistant built with Python, Gemini, SQL and retrieval-augmented generation.<br>
-                                Tech Stack:<br>
-                                Python • Gemini • RAG • SQL
-                            </p>
-                        </a>
-                    </div>
-                    <div class="small-box"><h3>Luna_S1</h3>
-                        <a href="https://github.com/MohammedBaqar0223/Luna_s1" target="_blank">
-                            <p class="box-text">
-                                A voice-controlled AI assistant that transcribes speech,with responses spoken aloud.<br>
-                                Tech Stack:<br>
-                                Python • Speech Recognition • LLM • TTS
+                    <div class="sandbox-body">
+                        <!-- Input Column -->
+                        <div class="sandbox-input-pane">
+                            <div class="pane-label-row">
+                                <label for="sandboxInput" class="pane-label" id="inputLabel">Sample Support Ticket
+                                    (English / Hinglish)</label>
+                                <span class="adapter-pill" id="adapterBadge">Adapter: Nimbus_Pay 4-bit QLoRA</span>
+                            </div>
 
-                            </p>
-                        </a>
-                    </div>
-                    <div class="small-box more-projects">
-                        <a href="https://github.com/MohammedBaqar0223" target="_blank">
-                            <p class="p-box-text">More Projects ></p>
-                        </a>
-                    </div>
-                </div>
-            </section>
-            <footer class="footer" id="contact">
-                <div class="top-foot">
-                    <div class="foot-name">
-                        <a href=#home><h2 class="f-name"">Mohammed Baqar</h2></a>
-                        <p class="tag">AI Engineer</p>
-                    </div>
-                    <div class="foot-nav">
-                        <h3>Navigation</h3>
-                        <a href="#work" class="i-button">Work</a>
-                        <a href="#skills" class="i-button">Skills</a>
-                        <a href="#about" class="i-button">About</a>
-                        <a href="#contact" class="i-button">Contact</a>
-                    </div>
-                    <div class="f-contact">
-                        <h3>Contact Me</h3>
-                        <div class="f-content">
-                            <a href="https://www.linkedin.com/in/mohammedbaqar/" target="_blank" rel="noopener noreferrer">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-                                <rect x="2" y="9" width="4" height="12"/>
-                                <circle cx="4" cy="4" r="2"/>
-                                </svg>
-                            </a>
-                            <a href="https://github.com/MohammedBaqar0223" target="_blank" rel="noopener noreferrer">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>
-                                </svg>
-                            </a>
+                            <div class="preset-chips" id="presetContainer">
+                                <!-- Populated dynamically by script.js -->
+                            </div>
+
+                            <textarea id="sandboxInput" rows="4"
+                                placeholder="Select a preset above or type custom text to inspect model output..."></textarea>
+
+                            <div class="sandbox-controls">
+                                <button type="button" class="btn btn-primary" id="runInferenceBtn">
+                                    <span>Run Sample Inference</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.2">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                </button>
+                                <a href="https://github.com/MohammedBaqar0223/Nimbus_Pay" target="_blank"
+                                    rel="noopener noreferrer" class="sandbox-ext-link" id="sandboxRepoLink">
+                                    Inspect Adapter on GitHub ↗
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Output Column -->
+                        <div class="sandbox-output-pane">
+                            <div class="terminal-header">
+                                <div class="terminal-dots">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <span class="terminal-title" id="terminalTitle">structured_output.json • 100% Valid
+                                    JSON</span>
+                            </div>
+                            <pre class="terminal-code" id="sandboxOutput"><code></code></pre>
+                            <div class="terminal-footer" id="terminalMeta">
+                                <span>Quantization: NF4 (4-bit)</span>
+                                <span>Eval: 93.5% Exact Match • 98.9% Field Acc</span>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div class="footer-bottom">
-                    <p>© 2026 Mohammed Baqar. All rights reserved.</p>
+            </div>
+        </section>
+
+        <!-- TECHNICAL SKILLS SECTION (Exact 5 Resume Categories) -->
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Technical Skills</span>
+                    <h2 class="section-title">AI, ML &amp; Software Stack</h2>
+                    <p class="section-subtitle">
+                        Core tools and frameworks across LLM fine-tuning, retrieval pipelines, classical &amp; deep
+                        machine learning, and backend APIs.
+                    </p>
                 </div>
-                <button id="scrollTopBtn" aria-label="Scroll to top">
-                    <i class="fa-solid fa-chevron-up"></i>
-                </button>
-            </footer>
-        </body>
+
+                <div class="skills-grid">
+                    <!-- 1. LLM Applications -->
+                    <div class="skill-card skill-card-wide spotlight-card reveal">
+                        <div class="skill-icon-wrap">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8">
+                                <path d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v2a3 3 0 0 1-2 2.83V18a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3v-3.17A3 3 0 0 1 5 12v-2a3 3 0 0 1 3-3V6a4 4 0 0 1 4-4z" />
+                                <path d="M9 11h6" />
+                                <path d="M9 15h6" />
+                            </svg>
+                        </div>
+                        <h3>LLM Applications</h3>
+                        <p>End-to-end RAG pipelines, QLoRA fine-tuning, vector retrieval, and tool-calling interfaces.</p>
+                        <div class="skill-tags">
+                            <span>RAG</span>
+                            <span>Fine-Tuning – LLM</span>
+                            <span>QLoRA</span>
+                            <span>PDF Extraction</span>
+                            <span>Text Chunking</span>
+                            <span>Embeddings</span>
+                            <span>Semantic Search</span>
+                            <span>Tool Calling</span>
+                            <span>LangChain</span>
+                            <span>Hugging Face</span>
+                            <span>Sentence Transformers</span>
+                            <span>ChromaDB</span>
+                            <span>Gemini</span>
+                            <span>Ollama</span>
+                            <span>Gradio</span>
+                        </div>
+                    </div>
+
+                    <!-- 2. Machine Learning -->
+                    <div class="skill-card skill-card-wide spotlight-card reveal">
+                        <div class="skill-icon-wrap">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Machine Learning</h3>
+                        <p>Supervised learning, hyperparameter tuning, preprocessing pipelines, and segmentation.</p>
+                        <div class="skill-tags">
+                            <span>scikit-learn</span>
+                            <span>Regression</span>
+                            <span>Decision Trees</span>
+                            <span>Random Forests</span>
+                            <span>Gradient Boosting</span>
+                            <span>Preprocessing Pipelines</span>
+                            <span>GridSearchCV</span>
+                            <span>Model Evaluation</span>
+                            <span>U-Net Segmentation</span>
+                        </div>
+                    </div>
+
+                    <!-- 3. Programming and Data -->
+                    <div class="skill-card spotlight-card reveal">
+                        <div class="skill-icon-wrap">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8">
+                                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                            </svg>
+                        </div>
+                        <h3>Programming &amp; Data</h3>
+                        <p>Data wrangling, dataset auditing, and relational database querying.</p>
+                        <div class="skill-tags">
+                            <span>Python</span>
+                            <span>SQL</span>
+                            <span>pandas</span>
+                            <span>SQLite</span>
+                            <span>MySQL</span>
+                        </div>
+                    </div>
+
+                    <!-- 4. Application Development -->
+                    <div class="skill-card spotlight-card reveal">
+                        <div class="skill-icon-wrap">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Application Development</h3>
+                        <p>Backend web services, voice pipelines, web scraping, and mobile apps.</p>
+                        <div class="skill-tags">
+                            <span>FastAPI</span>
+                            <span>Flask</span>
+                            <span>REST API Integration</span>
+                            <span>SpeechRecognition</span>
+                            <span>Text-to-Speech</span>
+                            <span>BeautifulSoup</span>
+                            <span>Flutter</span>
+                        </div>
+                    </div>
+
+                    <!-- 5. Tools -->
+                    <div class="skill-card spotlight-card reveal">
+                        <div class="skill-icon-wrap">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                            </svg>
+                        </div>
+                        <h3>Tools &amp; Experimentation</h3>
+                        <p>Version control, cloud GPU notebooks, and experiment tracking.</p>
+                        <div class="skill-tags">
+                            <span>Git</span>
+                            <span>GitHub</span>
+                            <span>Jupyter Notebook</span>
+                            <span>Google Colab</span>
+                            <span>VS Code</span>
+                            <span>Forge – Weights &amp; Biases</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LEADERSHIP, RECOGNITION & EDUCATION SECTION -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Leadership &amp; Education</span>
+                    <h2 class="section-title">Leadership, Recognition &amp; Academics</h2>
+                    <p class="section-subtitle">
+                        Campus technical leadership, hands-on instruction, community volunteering, and academic
+                        background.
+                    </p>
+                </div>
+
+                <div class="about-layout">
+                    <!-- Leadership Timeline Column -->
+                    <div class="timeline reveal">
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date">Mar 2024 – May 2025</span>
+                                <h3>Core Member — IIC, CMR University</h3>
+                                <p>
+                                    Coordinated event technology and digital infrastructure as IT Lead for the
+                                    Institution's Innovation Council at CMR University.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date">2024</span>
+                                <h3>Workshop Lead — IIC, CMR University</h3>
+                                <p>
+                                    Taught 3D printing and laser cutting to university students, covering equipment
+                                    operation and safety procedures.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <span class="timeline-date">2025</span>
+                                <h3>Volunteer — Pulse Polio Immunization Drive</h3>
+                                <p>
+                                    Assisted healthcare workers with community outreach, beneficiary coordination, and
+                                    field logistics during the public health vaccination campaign.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education & Engineering Focus Column -->
+                    <div class="education-panel reveal">
+                        <div class="edu-card spotlight-card">
+                            <div class="edu-badge">🎓 Education</div>
+                            <h3>B.Tech Information Technology</h3>
+                            <p class="edu-school">CMR University, Bengaluru</p>
+                            <div class="edu-meta">
+                                <span class="cgpa-pill">CGPA: 8.7</span>
+                                <span>Third year, ongoing</span>
+                            </div>
+                            <hr class="edu-divider">
+                            <div class="edu-secondary">
+                                <div>
+                                    <strong>PCMC</strong>
+                                    <p>Presidency University • 2023</p>
+                                </div>
+                                <span class="score-tag">85.5%</span>
+                            </div>
+                        </div>
+
+                        <div class="recruiter-note spotlight-card">
+                            <h3>What I Bring as an AI &amp; Software Dev Intern</h3>
+                            <ul class="check-list">
+                                <li><strong>Data &amp; LLM Rigor:</strong> Audited 1,445 bilingual support tickets and
+                                    fine-tuned 3B models with QLoRA to achieve 98.9% field accuracy.</li>
+                                <li><strong>Full-Stack &amp; Mobile Execution:</strong> Comfortable building REST
+                                    backends in FastAPI &amp; Flask, relational schemas in SQLite/MySQL, and client apps
+                                    in Flutter.</li>
+                                <li><strong>End-to-End Integration:</strong> Experienced connecting RAG pipelines, tool
+                                    calling, and APIs into clean, user-ready interfaces.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT / CTA SECTION -->
+        <section class="section contact-section" id="contact">
+            <div class="container">
+                <div class="contact-card reveal">
+                    <span class="section-eyebrow">Get in Touch</span>
+                    <h2 class="contact-title">Hiring for AI, Full-Stack, or Software Dev Interns?</h2>
+                    <p class="contact-desc">
+                        I am actively looking for <strong>AI / ML, Full-Stack, and Software Developer
+                            internship</strong> opportunities where I can build LLM systems, backend APIs, and modern
+                        client applications. Feel free to reach out!
+                    </p>
+
+                    <div class="contact-actions">
+                        <a href="mailto:mohammedbaqar9658@gmail.com" class="btn btn-primary btn-lg">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                </path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span>mohammedbaqar9658@gmail.com</span>
+                        </a>
+
+                        <button type="button" class="btn btn-secondary btn-lg copy-email-btn"
+                            data-email="mohammedbaqar9658@gmail.com">
+                            <span class="copy-label">Copy Email Address</span>
+                        </button>
+
+                        <a href="https://www.linkedin.com/in/mohammedbaqar/" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-secondary btn-lg">
+                            <span>Connect on LinkedIn ↗</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="#home" class="brand-logo">
+                    <span class="brand-mark">MB</span>
+                    <span class="brand-text">Mohammed Baqar</span>
+                </a>
+                <p>AI &amp; Software Developer Intern • Bengaluru • +91 7483436577</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#work">Projects</a>
+                <a href="#sandbox">AI Demo</a>
+                <a href="#skills">Skills</a>
+                <a href="#about">Leadership &amp; Education</a>
+                <a href="assets/Resume.pdf" download="Mohammed_Baqar_Resume.pdf">Resume</a>
+            </div>
+
+            <div class="footer-socials">
+                <a href="https://github.com/MohammedBaqar0223" target="_blank" rel="noopener noreferrer"
+                    aria-label="GitHub">GitHub</a>
+                <a href="https://huggingface.co/MohBaq" target="_blank" rel="noopener noreferrer"
+                    aria-label="Hugging Face">Hugging Face</a>
+                <a href="https://www.linkedin.com/in/mohammedbaqar/" target="_blank" rel="noopener noreferrer"
+                    aria-label="LinkedIn">LinkedIn</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© 2026 Mohammed Baqar. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll To Top Button -->
+    <button id="scrollTopBtn" aria-label="Scroll to top" title="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <!-- Toast Notification for Copy Email -->
+    <div class="toast" id="toast" role="status" aria-live="polite">Email copied to clipboard!</div>
+
+    <script src="script.js"></script>
+</body>
+
 </html>
