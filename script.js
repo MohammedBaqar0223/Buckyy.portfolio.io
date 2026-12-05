@@ -288,40 +288,66 @@ function initCopyEmail() {
    7b. Dual Resume Download (AI/ML + Software Developer Resumes)
    -------------------------------------------------------------------------- */
 function initDualResumeDownload() {
-    const resumeLinks = document.querySelectorAll('.download-resumes-btn, a[href$="Resume.pdf"]');
-    const toast = document.getElementById('toast');
-    let toastTimer = null;
+    const resumeLinks = document.querySelectorAll('.download-resumes-btn');
+    const tray = document.getElementById('resumeTray');
+    const closeTrayBtn = document.getElementById('closeResumeTray');
+    let trayTimer = null;
 
     const resumes = [
-        { path: 'assets/Resume.pdf', filename: 'Mohammed_Baqar_AI_ML_Resume.pdf' },
-        { path: 'assets/Mohammed_Baqar_SD_Resume.pdf', filename: 'Mohammed_Baqar_SD_Resume.pdf' }
+        { path: 'assets/Resume.pdf', filename: 'Mohammed_Baqar_AI_ML_Resume.pdf', blobUrl: null },
+        { path: 'assets/Mohammed_Baqar_SD_Resume.pdf', filename: 'Mohammed_Baqar_SD_Resume.pdf', blobUrl: null }
     ];
 
-    const triggerDownload = ({ path, filename }) => {
+    // Preload small PDF blobs on idle so click handler stays 100% synchronous with user gesture
+    if (window.location.protocol !== 'file:') {
+        setTimeout(() => {
+            resumes.forEach(async (r) => {
+                try {
+                    const res = await fetch(r.path, { cache: 'no-cache' });
+                    if (res.ok) {
+                        const blob = await res.blob();
+                        r.blobUrl = URL.createObjectURL(blob);
+                    }
+                } catch {
+                    // Fallback to direct relative path if fetch fails
+                }
+            });
+        }, 800);
+    }
+
+    const triggerAnchorDownload = (href, filename) => {
         const a = document.createElement('a');
-        a.href = path;
+        a.href = href;
         a.setAttribute('download', filename);
+        a.rel = 'noopener';
         a.style.display = 'none';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
     };
 
+    const showTray = () => {
+        if (!tray) return;
+        tray.classList.add('show');
+        clearTimeout(trayTimer);
+        trayTimer = setTimeout(() => tray.classList.remove('show'), 14000);
+    };
+
+    if (closeTrayBtn && tray) {
+        closeTrayBtn.addEventListener('click', () => {
+            tray.classList.remove('show');
+            clearTimeout(trayTimer);
+        });
+    }
+
     resumeLinks.forEach((link) => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
+            showTray();
 
-            triggerDownload(resumes[0]);
-            setTimeout(() => {
-                triggerDownload(resumes[1]);
-            }, 320);
-
-            if (toast) {
-                toast.textContent = 'Downloading both AI/ML & Software Dev resumes...';
-                toast.classList.add('show');
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
-            }
+            // Trigger both synchronously within the active user click gesture
+            triggerAnchorDownload(resumes[0].blobUrl || resumes[0].path, resumes[0].filename);
+            triggerAnchorDownload(resumes[1].blobUrl || resumes[1].path, resumes[1].filename);
         });
     });
 }

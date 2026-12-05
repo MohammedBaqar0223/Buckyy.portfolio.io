@@ -1498,6 +1498,99 @@ button {
     transform: translateX(-50%) translateY(0);
 }
 
+/* Dual-Resume Download Tray */
+.resume-tray {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    max-width: 410px;
+    width: calc(100vw - 48px);
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: rgba(11, 18, 34, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+    z-index: 2050;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px);
+    transition: all 0.25s ease;
+}
+
+.resume-tray.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.resume-tray-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.resume-tray-close {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.resume-tray-close:hover {
+    color: var(--text-primary);
+    background: rgba(148, 163, 184, 0.14);
+}
+
+.resume-tray-note {
+    font-size: 0.79rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    margin-bottom: 12px;
+}
+
+.resume-tray-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tray-btn {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 7px 11px;
+    border-radius: 9px;
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    transition: all 0.18s ease;
+}
+
+.tray-btn:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+}
+
+.tray-btn-primary {
+    background: linear-gradient(135deg, var(--accent-cyan-bright), #38bdf8);
+    color: #04101f;
+    border-color: transparent;
+}
+
+.tray-btn-primary:hover {
+    color: #04101f;
+    filter: brightness(1.06);
+}
+
 .reveal {
     opacity: 0;
     transform: translateY(22px);

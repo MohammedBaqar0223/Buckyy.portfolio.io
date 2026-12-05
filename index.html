@@ -12,7 +12,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=3">
 </head>
 
 <body>
@@ -909,10 +909,30 @@
         </svg>
     </button>
 
+    <!-- Dual-Resume Helper Tray (Handles Browser Multi-Download Restrictions) -->
+    <div class="resume-tray" id="resumeTray" role="dialog" aria-label="Download Resumes">
+        <div class="resume-tray-header">
+            <strong>📄 Downloading Both Resumes (AI/ML + SD)</strong>
+            <button type="button" class="resume-tray-close" id="closeResumeTray" aria-label="Close">×</button>
+        </div>
+        <p class="resume-tray-note">
+            Browsers often pause a 2nd automatic file—click <strong>Allow</strong> in your address bar, or grab the
+            Software Dev resume directly here:
+        </p>
+        <div class="resume-tray-actions">
+            <a href="assets/Mohammed_Baqar_SD_Resume.pdf" target="_blank" rel="noopener noreferrer"
+                class="tray-btn tray-btn-primary">↗ Open / Save SD Resume</a>
+            <a href="assets/Resume.pdf" target="_blank" rel="noopener noreferrer"
+                class="tray-btn">↗ AI / ML Resume</a>
+            <a href="assets/Mohammed_Baqar_Resumes.zip" download="Mohammed_Baqar_Resumes.zip"
+                class="tray-btn">⬇ Both (.zip)</a>
+        </div>
+    </div>
+
     <!-- Toast Notification for Copy Email -->
     <div class="toast" id="toast" role="status" aria-live="polite">Email copied to clipboard!</div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
 </body>
 
 </html>
