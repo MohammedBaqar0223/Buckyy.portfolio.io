@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initSpotlightCards();
     initProjectFilters();
     initCopyEmail();
+    initDualResumeDownload();
     initModelSandbox();
 });
 
@@ -279,6 +280,48 @@ function initCopyEmail() {
                 }, 2000);
             }
             showToast(`Copied ${email} to clipboard!`);
+        });
+    });
+}
+
+/* --------------------------------------------------------------------------
+   7b. Dual Resume Download (AI/ML + Software Developer Resumes)
+   -------------------------------------------------------------------------- */
+function initDualResumeDownload() {
+    const resumeLinks = document.querySelectorAll('.download-resumes-btn, a[href$="Resume.pdf"]');
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+
+    const resumes = [
+        { path: 'assets/Resume.pdf', filename: 'Mohammed_Baqar_AI_ML_Resume.pdf' },
+        { path: 'assets/Mohammed_Baqar_SD_Resume.pdf', filename: 'Mohammed_Baqar_SD_Resume.pdf' }
+    ];
+
+    const triggerDownload = ({ path, filename }) => {
+        const a = document.createElement('a');
+        a.href = path;
+        a.setAttribute('download', filename);
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    };
+
+    resumeLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            triggerDownload(resumes[0]);
+            setTimeout(() => {
+                triggerDownload(resumes[1]);
+            }, 320);
+
+            if (toast) {
+                toast.textContent = 'Downloading both AI/ML & Software Dev resumes...';
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+            }
         });
     });
 }
