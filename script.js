@@ -10,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initSpotlightCards();
     initProjectFilters();
     initCopyEmail();
-    initDualResumeDownload();
     initModelSandbox();
 });
 
@@ -101,10 +100,10 @@ function initTypewriter() {
     }
 
     const phrases = [
+        'Product & Frontend @ Fensta',
         'Fine-Tuning Open-Source LLMs',
-        'RAG & Tool-Calling Pipelines',
-        'Full-Stack FastAPI & Flask Apps',
-        'Cross-Platform Flutter Clients'
+        'Deployed RAG & AI Pipelines',
+        'Full-Stack & Flutter Products'
     ];
 
     let phraseIdx = 0;
@@ -258,7 +257,7 @@ function initCopyEmail() {
 
     buttons.forEach((btn) => {
         btn.addEventListener('click', async () => {
-            const email = btn.dataset.email || 'mohammedbaqar9658@gmail.com';
+            const email = btn.dataset.email || 'mohammedbaqar841@gmail.com';
             const label = btn.querySelector('.copy-label');
             const originalText = label ? label.textContent : '';
 
@@ -280,74 +279,6 @@ function initCopyEmail() {
                 }, 2000);
             }
             showToast(`Copied ${email} to clipboard!`);
-        });
-    });
-}
-
-/* --------------------------------------------------------------------------
-   7b. Dual Resume Download (AI/ML + Software Developer Resumes)
-   -------------------------------------------------------------------------- */
-function initDualResumeDownload() {
-    const resumeLinks = document.querySelectorAll('.download-resumes-btn');
-    const tray = document.getElementById('resumeTray');
-    const closeTrayBtn = document.getElementById('closeResumeTray');
-    let trayTimer = null;
-
-    const resumes = [
-        { path: 'assets/Resume.pdf', filename: 'Mohammed_Baqar_AI_ML_Resume.pdf', blobUrl: null },
-        { path: 'assets/Mohammed_Baqar_SD_Resume.pdf', filename: 'Mohammed_Baqar_SD_Resume.pdf', blobUrl: null }
-    ];
-
-    // Preload small PDF blobs on idle so click handler stays 100% synchronous with user gesture
-    if (window.location.protocol !== 'file:') {
-        setTimeout(() => {
-            resumes.forEach(async (r) => {
-                try {
-                    const res = await fetch(r.path, { cache: 'no-cache' });
-                    if (res.ok) {
-                        const blob = await res.blob();
-                        r.blobUrl = URL.createObjectURL(blob);
-                    }
-                } catch {
-                    // Fallback to direct relative path if fetch fails
-                }
-            });
-        }, 800);
-    }
-
-    const triggerAnchorDownload = (href, filename) => {
-        const a = document.createElement('a');
-        a.href = href;
-        a.setAttribute('download', filename);
-        a.rel = 'noopener';
-        a.style.display = 'none';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-    };
-
-    const showTray = () => {
-        if (!tray) return;
-        tray.classList.add('show');
-        clearTimeout(trayTimer);
-        trayTimer = setTimeout(() => tray.classList.remove('show'), 14000);
-    };
-
-    if (closeTrayBtn && tray) {
-        closeTrayBtn.addEventListener('click', () => {
-            tray.classList.remove('show');
-            clearTimeout(trayTimer);
-        });
-    }
-
-    resumeLinks.forEach((link) => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            showTray();
-
-            // Trigger both synchronously within the active user click gesture
-            triggerAnchorDownload(resumes[0].blobUrl || resumes[0].path, resumes[0].filename);
-            triggerAnchorDownload(resumes[1].blobUrl || resumes[1].path, resumes[1].filename);
         });
     });
 }
