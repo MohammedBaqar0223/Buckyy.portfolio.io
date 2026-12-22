@@ -1,32 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Mohammed Baqar — AI/ML & Software Engineering portfolio. Product & Design Lead at Fensta, QLoRA LLM fine-tuning (Qwen2.5, Llama-3.2), RAG systems, React/TanStack Start, FastAPI, and Flutter.">
-    <title>Mohammed Baqar | AI/ML &amp; Software Engineering Portfolio</title>
+        content="Mohammed Baqar — AI/ML & Software Engineer. Product & Design Lead at Fensta, QLoRA LLM fine-tuning (Qwen2.5, Llama-3.2), RAG systems, React/TanStack Start, FastAPI, and Flutter.">
+    <title>Mohammed Baqar — AI/ML &amp; Software Engineering</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=7">
+    <link rel="stylesheet" href="styles.css?v=8">
 </head>
 
 <body>
-    <!-- Top Goal-Gradient Progress Bar -->
+    <a href="#home" class="skip-link">Skip to content</a>
+
+    <!-- Goal-Gradient Scroll Progress Line -->
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-    <!-- Ambient Background Layer -->
-    <div class="ambient-bg" aria-hidden="true">
-        <div class="ambient-orb orb-cyan"></div>
-        <div class="ambient-orb orb-indigo"></div>
-        <div class="ambient-grid"></div>
-    </div>
+    <!-- Subtle Technical Background Grid -->
+    <div class="page-grid-bg" aria-hidden="true"></div>
 
-    <!-- Sticky Glass Header -->
+    <!-- Sticky Header -->
     <header class="app-header" id="siteHeader">
         <div class="container nav-inner">
             <a href="#home" class="brand-logo" aria-label="Mohammed Baqar Home">
@@ -34,20 +32,31 @@
                 <span class="brand-text">Mohammed Baqar</span>
             </a>
 
-            <!-- Goal-Gradient Step Navigation (5 Clear Milestones) -->
             <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
-                <a href="#work" class="nav-link active" data-step="1">Projects</a>
-                <a href="#sandbox" class="nav-link" data-step="2">AI Demo</a>
-                <a href="#skills" class="nav-link" data-step="3">Skills</a>
-                <a href="#about" class="nav-link" data-step="4">Experience</a>
-                <a href="#contact" class="nav-link" data-step="5">Contact</a>
+                <a href="#work" class="nav-link active">Projects</a>
+                <a href="#sandbox" class="nav-link">Model demo</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#about" class="nav-link">Experience</a>
+                <a href="#contact" class="nav-link">Contact</a>
             </nav>
 
             <div class="nav-actions">
-                <span class="journey-pill" id="journeyPill" aria-live="polite">1 / 5 • Overview</span>
+                <span class="journey-pill" id="journeyPill" aria-live="polite">1 / 5 · Overview</span>
+                <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle color theme"
+                    title="Switch light / dark theme">
+                    <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
                 <a href="assets/Resume.pdf" download="Mohammed_Baqar_Resume.pdf" class="btn btn-sm btn-primary">
                     <span>Resume</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                         stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                         <polyline points="7 10 12 15 17 10" />
@@ -64,139 +73,127 @@
     </header>
 
     <main>
-        <!-- HERO SECTION (Hick's Law: 1 Primary CTA + 1 Secondary CTA, Clean Alignment) -->
-        <section class="hero-section" id="home" data-section-name="Overview" data-section-step="1">
+        <!-- HERO SECTION (Zero Layout Shift, Calm Editorial Hierarchy) -->
+        <section class="hero-section" id="home">
             <div class="container hero-grid">
                 <div class="hero-content reveal">
                     <div class="availability-pill">
-                        <span class="pulse-dot"></span>
-                        <span>Product &amp; Design Lead @ Fensta • Open to AI/ML &amp; SWE Internships</span>
+                        <span class="status-dot-live" aria-hidden="true"></span>
+                        <span>Open to AI/ML &amp; Software Engineering internships</span>
                     </div>
 
-                    <h1 class="hero-title">
-                        Hi, I'm <span class="gradient-text">Mohammed Baqar</span>
-                    </h1>
+                    <h1 class="hero-title">Mohammed Baqar</h1>
 
-                    <div class="role-line">
-                        <span class="role-prefix">AI/ML &amp; Software Engineering —</span>
-                        <span class="typewriter-text" id="typewriterText">Product &amp; Frontend @ Fensta</span>
-                        <span class="typewriter-cursor" aria-hidden="true">|</span>
-                    </div>
-
-                    <p class="hero-description">
-                        Third-year IT undergraduate (<strong>8.7/10 CGPA</strong>) building
-                        <strong>fine-tuned open-source LLMs</strong> (Qwen2.5, Llama-3.2 with QLoRA),
-                        <strong>deployed RAG systems</strong>, and <strong>full-stack products</strong>. Currently
-                        leading frontend engineering and UI/UX as <strong>Product &amp; Design Lead at Fensta</strong>.
+                    <!-- Fixed, static role subtitle — zero vertical jumping -->
+                    <p class="hero-role">
+                        AI/ML &amp; Software Engineering · Product &amp; Design Lead at <a href="https://fensta.in"
+                            target="_blank" rel="noopener noreferrer" class="inline-link">Fensta</a>
                     </p>
 
-                    <!-- Hick's Law: Focused 2-button primary/secondary hierarchy -->
+                    <p class="hero-description">
+                        Third-year Information Technology undergraduate at CMR University (<strong>8.7/10 CGPA</strong>).
+                        I fine-tune open-source LLMs with QLoRA, ship grounded RAG applications, and lead frontend
+                        engineering and UI/UX direction for multi-role web products.
+                    </p>
+
+                    <!-- Hick's Law: 1 Primary + 1 Secondary CTA -->
                     <div class="hero-cta-group">
                         <a href="#work" class="btn btn-primary btn-lg">
-                            <span>View Featured Work</span>
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <span>View selected work</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <line x1="5" y1="12" x2="19" y2="12"></line>
                                 <polyline points="12 5 19 12 12 19"></polyline>
                             </svg>
                         </a>
                         <a href="assets/Resume.pdf" download="Mohammed_Baqar_Resume.pdf"
                             class="btn btn-secondary btn-lg">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                                 <polyline points="14 2 14 8 20 8"></polyline>
                                 <line x1="16" y1="13" x2="8" y2="13"></line>
                                 <line x1="16" y1="17" x2="8" y2="17"></line>
                             </svg>
-                            <span>Download Resume</span>
+                            <span>Download resume</span>
                         </a>
                     </div>
 
-                    <!-- Quiet Utility Links (Low visual competition) -->
+                    <!-- Quiet Utility Links -->
                     <div class="hero-social-strip">
                         <a href="https://github.com/MohammedBaqar0223" target="_blank" rel="noopener noreferrer"
-                            class="social-link">GitHub ↗</a>
-                        <span class="dot-sep" aria-hidden="true">·</span>
+                            class="social-link">GitHub</a>
+                        <span class="dot-sep" aria-hidden="true">/</span>
                         <a href="https://huggingface.co/MohBaq" target="_blank" rel="noopener noreferrer"
-                            class="social-link">Hugging Face ↗</a>
-                        <span class="dot-sep" aria-hidden="true">·</span>
+                            class="social-link">Hugging Face</a>
+                        <span class="dot-sep" aria-hidden="true">/</span>
                         <a href="https://www.linkedin.com/in/mohammedbaqar/" target="_blank" rel="noopener noreferrer"
-                            class="social-link">LinkedIn ↗</a>
-                        <span class="dot-sep" aria-hidden="true">·</span>
+                            class="social-link">LinkedIn</a>
+                        <span class="dot-sep" aria-hidden="true">/</span>
                         <a href="https://fensta.in" target="_blank" rel="noopener noreferrer"
-                            class="social-link accent-link">fensta.in ↗</a>
-                        <span class="dot-sep" aria-hidden="true">·</span>
+                            class="social-link">fensta.in</a>
+                        <span class="dot-sep" aria-hidden="true">/</span>
                         <button type="button" class="social-link copy-email-btn"
                             data-email="mohammedbaqar841@gmail.com">
-                            <span class="copy-label">Copy Email</span>
+                            <span class="copy-label">Copy email</span>
                         </button>
                     </div>
                 </div>
 
+                <!-- Clean Architectural Portrait Card (No floating stickers) -->
                 <div class="hero-visual reveal">
-                    <div class="portrait-frame">
-                        <div class="portrait-ring" aria-hidden="true"></div>
-                        <img src="me.jpeg" alt="Mohammed Baqar Portrait" class="portrait-img">
-
-                        <div class="floating-badge badge-top-right">
-                            <span class="badge-icon">🚀</span>
-                            <div>
-                                <div class="badge-title">Product &amp; Design Lead</div>
-                                <div class="badge-sub">fensta.in • Startup</div>
-                            </div>
+                    <figure class="portrait-card">
+                        <div class="portrait-media">
+                            <img src="me.jpeg" alt="Mohammed Baqar" class="portrait-img">
                         </div>
-
-                        <div class="floating-badge badge-bottom-left">
-                            <span class="badge-icon">⚡</span>
-                            <div>
-                                <div class="badge-title">98.9% Field Acc</div>
-                                <div class="badge-sub">Qwen2.5-3B QLoRA</div>
-                            </div>
-                        </div>
-                    </div>
+                        <figcaption class="portrait-caption">
+                            <span class="caption-name">Bengaluru, India</span>
+                            <span class="caption-meta">B.Tech IT · 8.7 CGPA</span>
+                        </figcaption>
+                    </figure>
                 </div>
             </div>
 
-            <!-- Perfectly Aligned 4-Column Recruiter Metrics Bar -->
+            <!-- 4-Column Tabular Metrics Strip -->
             <div class="container">
                 <div class="metrics-bar reveal">
                     <div class="metric-item">
                         <div class="metric-value"><span class="counter" data-target="98.9" data-decimals="1">98.9</span>%
                         </div>
-                        <div class="metric-label">Mean Field Accuracy (Support Triage)</div>
+                        <div class="metric-label">Mean field accuracy on Qwen2.5-3B triage</div>
                     </div>
                     <div class="metric-item">
                         <div class="metric-value"><span class="counter" data-target="100" data-decimals="0">100</span>%
                         </div>
-                        <div class="metric-label">Valid JSON Output Across Evals</div>
+                        <div class="metric-label">Valid JSON schema compliance</div>
                     </div>
                     <div class="metric-item">
                         <div class="metric-value"><span class="counter" data-target="1445" data-decimals="0">1,445</span>
                         </div>
-                        <div class="metric-label">English &amp; Hinglish Tickets Audited</div>
+                        <div class="metric-label">English &amp; Hinglish tickets audited</div>
                     </div>
                     <div class="metric-item">
                         <div class="metric-value"><span class="counter" data-target="8.7" data-decimals="1">8.7</span>
                         </div>
-                        <div class="metric-label">B.Tech IT CGPA • CMR University</div>
+                        <div class="metric-label">B.Tech IT CGPA at CMR University</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- FEATURED PROJECTS SECTION (Hick's Law: Defaults to Top 4 Featured, 1-click to All 8) -->
-        <section class="section" id="work" data-section-name="Projects" data-section-step="2">
+        <!-- SELECTED PROJECTS SECTION -->
+        <section class="section" id="work">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">Selected Work</span>
-                    <h2 class="section-title">Startup, AI/LLM &amp; Full-Stack Projects</h2>
+                    <span class="section-eyebrow">Selected work</span>
+                    <h2 class="section-title">Startup, AI/LLM &amp; full-stack projects</h2>
                     <p class="section-subtitle">
-                        Start with my 4 flagship builds below, or filter by focus area to explore all 8 projects.
+                        Four flagship builds shown first for quick review, with one-click filtering across all eight
+                        projects.
                     </p>
                 </div>
 
-                <!-- Hick's Law: Reduced to 4 crisp, mutually-clear filters with Featured as default -->
+                <!-- Hick's Law: 4 Clear Filter Options -->
                 <div class="filter-tabs reveal" role="tablist" aria-label="Filter projects by category">
                     <button class="filter-tab active" data-filter="featured" role="tab" aria-selected="true">Featured
                         <span class="tab-count">4</span></button>
@@ -204,39 +201,39 @@
                         <span class="tab-count">7</span></button>
                     <button class="filter-tab" data-filter="fullstack" role="tab" aria-selected="false">Product &amp;
                         Full-Stack <span class="tab-count">2</span></button>
-                    <button class="filter-tab" data-filter="all" role="tab" aria-selected="false">All Projects
+                    <button class="filter-tab" data-filter="all" role="tab" aria-selected="false">All projects
                         <span class="tab-count">8</span></button>
                 </div>
 
                 <div class="projects-grid" id="projectsGrid">
-                    <!-- FLAGSHIP 1: FENSTA -->
-                    <article class="project-card featured-card spotlight-card reveal"
-                        data-categories="featured fullstack">
+                    <!-- 1: Fensta -->
+                    <article class="project-card featured-card reveal" data-categories="featured fullstack">
                         <div class="card-top-bar">
-                            <span class="project-badge badge-featured">🚀 Product &amp; Design Lead</span>
-                            <span class="project-badge badge-award">● Live at fensta.in</span>
+                            <span class="card-kicker">Product &amp; Design Lead</span>
+                            <span class="live-pill"><span class="status-dot-live" aria-hidden="true"></span>Live at
+                                fensta.in</span>
                         </div>
 
                         <h3 class="project-title">Fensta — Student Opportunity Platform</h3>
                         <p class="project-summary">
-                            Multi-role campus event platform for CMR University connecting <strong>Students, Councils,
-                                Faculty, and Admins</strong>—from proposals and approvals to <strong>HMAC-SHA256 QR
-                                attendance</strong> and verifiable certificates. Leading frontend engineering, UI/UX,
-                            and product direction.
+                            Multi-role campus event platform for CMR University connecting students, student councils,
+                            faculty approvers, and administrators across proposals, HMAC-SHA256 QR attendance, and
+                            verifiable certificates. Leading frontend development, UI/UX decisions, and product
+                            direction.
                         </p>
 
                         <div class="benchmark-grid">
                             <div class="benchmark-chip">
-                                <span class="bench-num">4 Roles</span>
+                                <span class="bench-num">4 roles</span>
                                 <span class="bench-lbl">Supabase RLS</span>
                             </div>
                             <div class="benchmark-chip">
-                                <span class="bench-num">QR Auth</span>
+                                <span class="bench-num">QR auth</span>
                                 <span class="bench-lbl">HMAC-SHA256</span>
                             </div>
                             <div class="benchmark-chip">
                                 <span class="bench-num">v1.0</span>
-                                <span class="bench-lbl">Live Product</span>
+                                <span class="bench-lbl">Production</span>
                             </div>
                         </div>
 
@@ -250,40 +247,40 @@
 
                         <div class="card-footer">
                             <a href="https://fensta.in" target="_blank" rel="noopener noreferrer"
-                                class="card-link live-demo-link">
-                                <span class="live-dot" aria-hidden="true"></span>
-                                <span>Visit fensta.in ↗</span>
+                                class="card-link card-link-primary">
+                                <span>Visit fensta.in</span>
+                                <span aria-hidden="true">↗</span>
                             </a>
                             <a href="https://github.com/MohammedBaqar0223/Finesta" target="_blank"
                                 rel="noopener noreferrer" class="card-link">
-                                <span>GitHub Repo ↗</span>
+                                <span>GitHub</span>
+                                <span aria-hidden="true">↗</span>
                             </a>
                         </div>
                     </article>
 
-                    <!-- FLAGSHIP 2: Support Ticket Triage -->
-                    <article class="project-card featured-card spotlight-card reveal" data-categories="featured ai">
+                    <!-- 2: Support Ticket Triage -->
+                    <article class="project-card featured-card reveal" data-categories="featured ai">
                         <div class="card-top-bar">
-                            <span class="project-badge badge-featured">★ Fine-Tuned LLM</span>
+                            <span class="card-kicker">Fine-tuned LLM</span>
                             <span class="model-tag">Qwen2.5-3B-Instruct</span>
                         </div>
 
                         <h3 class="project-title">Support Ticket Triage</h3>
                         <p class="project-summary">
-                            Fine-tuned <strong>Qwen2.5-3B-Instruct</strong> with <strong>4-bit QLoRA</strong> on
-                            <strong>1,420 audited English/Hinglish</strong> tickets (1,445 audited, 145 inconsistencies
-                            resolved), achieving deterministic structured JSON routing with open adapter weights on
-                            GitHub.
+                            Fine-tuned Qwen2.5-3B-Instruct with 4-bit QLoRA on 1,420 audited English/Hinglish support
+                            tickets after auditing 1,445 records and resolving 145 inconsistencies. Published trained
+                            adapter weights on GitHub.
                         </p>
 
                         <div class="benchmark-grid">
                             <div class="benchmark-chip">
                                 <span class="bench-num">93.5%</span>
-                                <span class="bench-lbl">Exact Match</span>
+                                <span class="bench-lbl">Exact match</span>
                             </div>
                             <div class="benchmark-chip">
                                 <span class="bench-num">98.9%</span>
-                                <span class="bench-lbl">Mean Field Acc</span>
+                                <span class="bench-lbl">Mean field acc</span>
                             </div>
                             <div class="benchmark-chip">
                                 <span class="bench-num">100%</span>
@@ -300,41 +297,43 @@
 
                         <div class="card-footer">
                             <a href="https://github.com/MohammedBaqar0223/Nimbus_Pay" target="_blank"
-                                rel="noopener noreferrer" class="card-link primary-link">
-                                <span>Adapter on GitHub ↗</span>
+                                rel="noopener noreferrer" class="card-link card-link-primary">
+                                <span>Adapter on GitHub</span>
+                                <span aria-hidden="true">↗</span>
                             </a>
                             <button type="button" class="card-link demo-trigger" data-demo="triage">
-                                <span>Try Live Preview →</span>
+                                <span>Inspect output</span>
+                                <span aria-hidden="true">→</span>
                             </button>
                         </div>
                     </article>
 
-                    <!-- FLAGSHIP 3: LLM Price Prediction System -->
-                    <article class="project-card featured-card spotlight-card reveal" data-categories="featured ai">
+                    <!-- 3: LLM Price Prediction System -->
+                    <article class="project-card featured-card reveal" data-categories="featured ai">
                         <div class="card-top-bar">
-                            <span class="project-badge badge-hf">🤗 Hugging Face Adapter</span>
+                            <span class="card-kicker">Hugging Face adapter</span>
                             <span class="model-tag">Llama-3.2-3B</span>
                         </div>
 
                         <h3 class="project-title">LLM Price Prediction System</h3>
                         <p class="project-summary">
-                            Fine-tuned <strong>Llama-3.2-3B</strong> using <strong>QLoRA</strong> on curated product
-                            titles and descriptions to predict item pricing directly from text signals. Published
-                            trained adapter weights on Hugging Face and benchmarked against baseline models.
+                            Fine-tuned Llama-3.2-3B using QLoRA on curated product titles and descriptions to predict
+                            item pricing directly from unstructured text. Published the adapter weights on Hugging Face
+                            and evaluated accuracy against baseline models.
                         </p>
 
                         <div class="benchmark-grid">
                             <div class="benchmark-chip">
                                 <span class="bench-num">Llama-3.2</span>
-                                <span class="bench-lbl">3B Base Model</span>
+                                <span class="bench-lbl">3B base model</span>
                             </div>
                             <div class="benchmark-chip">
                                 <span class="bench-num">QLoRA</span>
-                                <span class="bench-lbl">PEFT Adapter</span>
+                                <span class="bench-lbl">PEFT adapter</span>
                             </div>
                             <div class="benchmark-chip">
                                 <span class="bench-num">HF Hub</span>
-                                <span class="bench-lbl">Open Weights</span>
+                                <span class="bench-lbl">Open weights</span>
                             </div>
                         </div>
 
@@ -342,46 +341,49 @@
                             <span>Llama-3.2-3B</span>
                             <span>QLoRA</span>
                             <span>Hugging Face</span>
-                            <span>Model Eval</span>
+                            <span>Model eval</span>
                         </div>
 
                         <div class="card-footer">
                             <a href="https://huggingface.co/MohBaq/pristy-2026-11-08_03.03.26" target="_blank"
-                                rel="noopener noreferrer" class="card-link primary-link">
-                                <span>View on Hugging Face ↗</span>
+                                rel="noopener noreferrer" class="card-link card-link-primary">
+                                <span>Hugging Face</span>
+                                <span aria-hidden="true">↗</span>
                             </a>
                             <button type="button" class="card-link demo-trigger" data-demo="pricing">
-                                <span>Try Live Preview →</span>
+                                <span>Inspect output</span>
+                                <span aria-hidden="true">→</span>
                             </button>
                         </div>
                     </article>
 
-                    <!-- FLAGSHIP 4: RAG Course Assistant -->
-                    <article class="project-card featured-card spotlight-card reveal" data-categories="featured ai">
+                    <!-- 4: RAG Course Assistant -->
+                    <article class="project-card featured-card reveal" data-categories="featured ai">
                         <div class="card-top-bar">
-                            <span class="project-badge">RAG Study Assistant</span>
-                            <span class="project-badge badge-award">● Live on Render</span>
+                            <span class="card-kicker">RAG study assistant</span>
+                            <span class="live-pill"><span class="status-dot-live" aria-hidden="true"></span>Live on
+                                Render</span>
                         </div>
 
                         <h3 class="project-title">RAG Course Assistant</h3>
                         <p class="project-summary">
-                            Built and deployed a grounded RAG study assistant that answers strictly from
-                            professor-provided course PDFs using semantic chunking and vector search, keeping exam prep
-                            accurate and citation-focused.
+                            Built and deployed a retrieval-augmented study assistant that answers strictly from
+                            professor-provided course PDFs via semantic chunking and ChromaDB search, preventing
+                            off-topic chatbot answers during exam preparation.
                         </p>
 
                         <div class="benchmark-grid">
                             <div class="benchmark-chip">
                                 <span class="bench-num">RAG</span>
-                                <span class="bench-lbl">PDF Grounded</span>
+                                <span class="bench-lbl">PDF grounded</span>
                             </div>
                             <div class="benchmark-chip">
                                 <span class="bench-num">ChromaDB</span>
-                                <span class="bench-lbl">Vector Search</span>
+                                <span class="bench-lbl">Vector index</span>
                             </div>
                             <div class="benchmark-chip">
                                 <span class="bench-num">Live</span>
-                                <span class="bench-lbl">Render Deploy</span>
+                                <span class="bench-lbl">Render app</span>
                             </div>
                         </div>
 
@@ -395,53 +397,54 @@
 
                         <div class="card-footer">
                             <a href="https://dccn-course-assistant.onrender.com/" target="_blank"
-                                rel="noopener noreferrer" class="card-link live-demo-link">
-                                <span class="live-dot" aria-hidden="true"></span>
-                                <span>Try Live App ↗</span>
+                                rel="noopener noreferrer" class="card-link card-link-primary">
+                                <span>Try live app</span>
+                                <span aria-hidden="true">↗</span>
                             </a>
                             <a href="https://github.com/MohammedBaqar0223/DCCN_Course_Assistant" target="_blank"
                                 rel="noopener noreferrer" class="card-link">
-                                <span>GitHub Repo ↗</span>
+                                <span>GitHub</span>
+                                <span aria-hidden="true">↗</span>
                             </a>
                         </div>
                     </article>
 
                     <!-- 5: Artisan Connect -->
-                    <article class="project-card spotlight-card reveal hidden-card" data-categories="fullstack ai">
+                    <article class="project-card reveal hidden-card" data-categories="fullstack ai">
                         <div class="card-top-bar">
-                            <span class="project-badge">Flutter + FastAPI + AI Pricing</span>
+                            <span class="card-kicker">Flutter · FastAPI · AI pricing</span>
                         </div>
-                        <h3 class="project-title">Artisan Connect — AI Marketplace</h3>
+                        <h3 class="project-title">Artisan Connect — Artisan Marketplace</h3>
                         <p class="project-summary">
-                            Flutter-based artisan marketplace backed by a <strong>FastAPI</strong> and
-                            <strong>SQLite</strong> API, featuring an AI-powered pricing assistant to help local
-                            artisans estimate fair product prices and manage catalog listings.
+                            Flutter-based artisan marketplace with a FastAPI backend and SQLite database, featuring a
+                            pricing assistant that helps local artisans estimate fair product prices and manage catalog
+                            listings.
                         </p>
                         <div class="tech-pills">
                             <span>Flutter</span>
                             <span>FastAPI</span>
                             <span>SQLite</span>
                             <span>REST API</span>
-                            <span>AI Pricing</span>
+                            <span>AI pricing</span>
                         </div>
                         <div class="card-footer">
                             <a href="https://github.com/MohammedBaqar0223/Artisan-Connect" target="_blank"
-                                rel="noopener noreferrer" class="card-link">
-                                <span>View on GitHub ↗</span>
+                                rel="noopener noreferrer" class="card-link card-link-primary">
+                                <span>View on GitHub</span>
+                                <span aria-hidden="true">↗</span>
                             </a>
                         </div>
                     </article>
 
                     <!-- 6: Luna AI Voice Assistant -->
-                    <article class="project-card spotlight-card reveal hidden-card" data-categories="ai">
+                    <article class="project-card reveal hidden-card" data-categories="ai">
                         <div class="card-top-bar">
-                            <span class="project-badge">Local LLM &amp; Voice AI</span>
+                            <span class="card-kicker">Local LLM &amp; voice</span>
                         </div>
                         <h3 class="project-title">Luna AI Voice Assistant</h3>
                         <p class="project-summary">
-                            Voice assistant with speech recognition, local <strong>Llama 3.2</strong> inference via
-                            <strong>Ollama</strong>, and text-to-speech, routing live queries across NASA and
-                            Weatherstack APIs.
+                            Voice assistant combining speech recognition, local Llama 3.2 inference through Ollama, and
+                            text-to-speech, routing live requests across NASA and Weatherstack APIs.
                         </p>
                         <div class="tech-pills">
                             <span>Python</span>
@@ -452,48 +455,48 @@
                         </div>
                         <div class="card-footer">
                             <a href="https://github.com/MohammedBaqar0223/Luna_s2" target="_blank"
-                                rel="noopener noreferrer" class="card-link">
-                                <span>View on GitHub ↗</span>
+                                rel="noopener noreferrer" class="card-link card-link-primary">
+                                <span>View on GitHub</span>
+                                <span aria-hidden="true">↗</span>
                             </a>
                         </div>
                     </article>
 
-                    <!-- 7: FlightAI Flight Price Assistant -->
-                    <article class="project-card spotlight-card reveal hidden-card" data-categories="ai">
+                    <!-- 7: FlightAI -->
+                    <article class="project-card reveal hidden-card" data-categories="ai">
                         <div class="card-top-bar">
-                            <span class="project-badge">Tool Calling &amp; SQL</span>
+                            <span class="card-kicker">Tool calling &amp; SQL</span>
                         </div>
                         <h3 class="project-title">FlightAI Flight Price Assistant</h3>
                         <p class="project-summary">
-                            Conversational flight assistant combining <strong>LLM function calling</strong>,
-                            <strong>SQLite</strong> queries, Gemini, and Gradio for accurate destination-specific ticket
-                            price lookups.
+                            Conversational flight assistant using LLM function calling, SQLite queries, Gemini, and
+                            Gradio to deliver database-backed destination ticket lookups.
                         </p>
                         <div class="tech-pills">
                             <span>Python</span>
-                            <span>Tool Calling</span>
+                            <span>Tool calling</span>
                             <span>SQLite</span>
                             <span>Gemini</span>
                             <span>Gradio</span>
                         </div>
                         <div class="card-footer">
                             <a href="https://github.com/MohammedBaqar0223/FlightAI" target="_blank"
-                                rel="noopener noreferrer" class="card-link">
-                                <span>View on GitHub ↗</span>
+                                rel="noopener noreferrer" class="card-link card-link-primary">
+                                <span>View on GitHub</span>
+                                <span aria-hidden="true">↗</span>
                             </a>
                         </div>
                     </article>
 
-                    <!-- 8: Insurellm Insurance Assistant -->
-                    <article class="project-card spotlight-card reveal hidden-card" data-categories="ai">
+                    <!-- 8: Insurellm -->
+                    <article class="project-card reveal hidden-card" data-categories="ai">
                         <div class="card-top-bar">
-                            <span class="project-badge">Document Search &amp; RAG</span>
+                            <span class="card-kicker">Document search &amp; RAG</span>
                         </div>
                         <h3 class="project-title">Insurellm Insurance Assistant</h3>
                         <p class="project-summary">
-                            Configured <strong>LangChain</strong> and <strong>all-MiniLM-L6-v2</strong> embeddings to
-                            index insurance policies in <strong>ChromaDB</strong>, paired with Gemini and a Gradio chat
-                            interface.
+                            Configured LangChain and all-MiniLM-L6-v2 embeddings to index insurance documents in
+                            ChromaDB, integrated with Gemini and a Gradio interface for grounded Q&amp;A.
                         </p>
                         <div class="tech-pills">
                             <span>LangChain</span>
@@ -504,8 +507,9 @@
                         </div>
                         <div class="card-footer">
                             <a href="https://github.com/MohammedBaqar0223/Insurellm" target="_blank"
-                                rel="noopener noreferrer" class="card-link">
-                                <span>View on GitHub ↗</span>
+                                rel="noopener noreferrer" class="card-link card-link-primary">
+                                <span>View on GitHub</span>
+                                <span aria-hidden="true">↗</span>
                             </a>
                         </div>
                     </article>
@@ -513,25 +517,25 @@
 
                 <div class="more-work-row reveal">
                     <button type="button" class="btn btn-secondary" id="toggleAllProjectsBtn">
-                        <span>Show All 8 Projects</span>
+                        <span>Show all 8 projects</span>
                     </button>
                     <a href="https://github.com/MohammedBaqar0223?tab=repositories" target="_blank"
-                        rel="noopener noreferrer" class="btn btn-ghost">
-                        <span>All GitHub Repos ↗</span>
+                        rel="noopener noreferrer" class="btn btn-quiet">
+                        <span>All GitHub repositories ↗</span>
                     </a>
                 </div>
             </div>
         </section>
 
-        <!-- INTERACTIVE FINE-TUNED MODEL SHOWCASE (Postel's Law + Tesler's Law + Doherty Threshold) -->
-        <section class="section sandbox-section" id="sandbox" data-section-name="AI Demo" data-section-step="3">
+        <!-- INTERACTIVE MODEL PREVIEW (Signature Moment) -->
+        <section class="section" id="sandbox">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">Interactive Model Preview</span>
-                    <h2 class="section-title">Test My Fine-Tuned LLMs in Real Time</h2>
+                    <span class="section-eyebrow">Interactive preview</span>
+                    <h2 class="section-title">Inspect my fine-tuned LLM outputs</h2>
                     <p class="section-subtitle">
-                        Click a preset or type rough English/Hinglish text or product specs—the sandbox handles messy
-                        input forgivingly and outputs strict, valid JSON in under 250ms.
+                        Choose a preset or enter informal English/Hinglish text or product specs to inspect the
+                        structured JSON schema produced by my QLoRA adapters.
                     </p>
                 </div>
 
@@ -540,17 +544,16 @@
                         <div class="sandbox-tabs" role="tablist">
                             <button type="button" class="sandbox-tab active" data-model="triage" role="tab"
                                 aria-selected="true">
-                                <span class="status-dot"></span>
-                                <span>1. Qwen2.5-3B • Ticket Triage</span>
+                                <span class="tab-dot"></span>
+                                <span>1. Qwen2.5-3B · Ticket triage</span>
                             </button>
                             <button type="button" class="sandbox-tab" data-model="pricing" role="tab"
                                 aria-selected="false">
-                                <span class="status-dot hf-dot"></span>
-                                <span>2. Llama-3.2-3B • Price Predictor</span>
+                                <span class="tab-dot tab-dot-alt"></span>
+                                <span>2. Llama-3.2-3B · Price prediction</span>
                             </button>
                         </div>
 
-                        <!-- Goal-Gradient Micro-Progress inside Sandbox -->
                         <div class="sandbox-progress" id="sandboxProgress" aria-live="polite">
                             <span class="progress-text">1 / 2 models explored</span>
                             <span class="progress-track"><span class="progress-fill" id="sandboxProgressFill"
@@ -559,55 +562,47 @@
                     </div>
 
                     <div class="sandbox-body">
-                        <!-- Input Column -->
                         <div class="sandbox-input-pane">
                             <div class="pane-label-row">
-                                <label for="sandboxInput" class="pane-label" id="inputLabel">Sample Support Ticket
+                                <label for="sandboxInput" class="pane-label" id="inputLabel">Support ticket input
                                     (English / Hinglish)</label>
-                                <span class="adapter-pill" id="adapterBadge">Adapter: Nimbus_Pay 4-bit QLoRA</span>
+                                <span class="adapter-pill" id="adapterBadge">Qwen2.5-3B · 4-bit QLoRA</span>
                             </div>
 
                             <div class="preset-chips" id="presetContainer"></div>
 
                             <textarea id="sandboxInput" rows="4"
-                                placeholder="Type anything — even messy Hinglish, shorthand, or paste specs (Ctrl+Enter to run)..."></textarea>
+                                placeholder="Enter a support ticket or product description (Ctrl+Enter to run)"></textarea>
 
                             <div class="sandbox-hint-row" id="sandboxHint" aria-live="polite"></div>
 
                             <div class="sandbox-controls">
                                 <button type="button" class="btn btn-primary" id="runInferenceBtn">
-                                    <span>Run Inference</span>
-                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2.2">
-                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                                    </svg>
+                                    <span>Run inference</span>
+                                    <kbd class="kbd-hint">Ctrl+↵</kbd>
                                 </button>
                                 <a href="https://github.com/MohammedBaqar0223/Nimbus_Pay" target="_blank"
                                     rel="noopener noreferrer" class="sandbox-ext-link" id="sandboxRepoLink">
-                                    Inspect Adapter on GitHub ↗
+                                    View adapter on GitHub ↗
                                 </a>
                             </div>
                         </div>
 
-                        <!-- Output Column -->
                         <div class="sandbox-output-pane">
                             <div class="terminal-header">
                                 <div class="terminal-left">
-                                    <div class="terminal-dots">
-                                        <span></span><span></span><span></span>
-                                    </div>
-                                    <span class="terminal-title" id="terminalTitle">triage_prediction.json • 100% Valid
+                                    <span class="terminal-title" id="terminalTitle">triage_prediction.json · 100% valid
                                         JSON</span>
                                 </div>
                                 <div class="terminal-actions">
-                                    <span class="latency-badge" id="latencyBadge">⚡ 160ms</span>
+                                    <span class="latency-badge" id="latencyBadge">160ms</span>
                                     <button type="button" class="copy-json-btn" id="copyJsonBtn">Copy JSON</button>
                                 </div>
                             </div>
                             <pre class="terminal-code" id="sandboxOutput"><code></code></pre>
                             <div class="terminal-footer" id="terminalMeta">
-                                <span>Quantization: 4-bit NF4 (QLoRA)</span>
-                                <span>Eval: 93.5% Exact Match • 98.9% Field Acc</span>
+                                <span>4-bit NF4 QLoRA</span>
+                                <span>93.5% exact match · 98.9% field acc</span>
                             </div>
                         </div>
                     </div>
@@ -615,33 +610,32 @@
             </div>
         </section>
 
-        <!-- TECHNICAL SKILLS SECTION (Clean 2 + 3 Equal-Height Grid) -->
-        <section class="section" id="skills" data-section-name="Skills" data-section-step="4">
+        <!-- TECHNICAL SKILLS SECTION -->
+        <section class="section" id="skills">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">Technical Skills</span>
-                    <h2 class="section-title">AI/ML, Frontend &amp; Product Stack</h2>
+                    <span class="section-eyebrow">Technical skills</span>
+                    <h2 class="section-title">AI/ML, frontend &amp; product stack</h2>
                     <p class="section-subtitle">
-                        Grouped by domain for quick scanning across LLM fine-tuning, frontend product development, and
-                        backend APIs.
+                        Organized by discipline across open-source LLM fine-tuning, frontend product development, and
+                        backend engineering.
                     </p>
                 </div>
 
                 <div class="skills-grid">
-                    <div class="skill-card skill-card-wide spotlight-card reveal">
+                    <div class="skill-card skill-card-wide reveal">
                         <div class="skill-card-head">
-                            <div class="skill-icon-wrap">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="1.8">
-                                    <path
-                                        d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v2a3 3 0 0 1-2 2.83V18a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3v-3.17A3 3 0 0 1 5 12v-2a3 3 0 0 1 3-3V6a4 4 0 0 1 4-4z" />
-                                    <path d="M9 11h6" />
-                                    <path d="M9 15h6" />
+                            <span class="skill-icon-wrap" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                                    <rect x="9" y="9" width="6" height="6"></rect>
+                                    <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
                                 </svg>
-                            </div>
+                            </span>
                             <h3>Generative AI &amp; LLMs</h3>
                         </div>
-                        <p>QLoRA fine-tuning, structured evaluation, RAG pipelines, and local/API model workflows.</p>
+                        <p>QLoRA fine-tuning, structured evaluation, RAG pipelines, and local/API inference.</p>
                         <div class="skill-tags">
                             <span>Generative AI &amp; LLMs</span>
                             <span>Fine-Tuning – QLoRA</span>
@@ -656,19 +650,19 @@
                         </div>
                     </div>
 
-                    <div class="skill-card skill-card-wide spotlight-card reveal">
+                    <div class="skill-card skill-card-wide reveal">
                         <div class="skill-card-head">
-                            <div class="skill-icon-wrap">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="1.8">
-                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <span class="skill-icon-wrap" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
                                     <line x1="3" y1="9" x2="21" y2="9"></line>
                                     <line x1="9" y1="21" x2="9" y2="9"></line>
                                 </svg>
-                            </div>
+                            </span>
                             <h3>Frontend &amp; Product Development</h3>
                         </div>
-                        <p>Role-aware web platforms, UI/UX systems, cross-platform mobile apps, and product direction.</p>
+                        <p>Role-aware web applications, UI/UX systems, cross-platform mobile apps, and product scope.</p>
                         <div class="skill-tags">
                             <span>Frontend Development</span>
                             <span>Product Development</span>
@@ -681,16 +675,16 @@
                         </div>
                     </div>
 
-                    <div class="skill-card spotlight-card reveal">
+                    <div class="skill-card reveal">
                         <div class="skill-card-head">
-                            <div class="skill-icon-wrap">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="1.8">
+                            <span class="skill-icon-wrap" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                     <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
                                     <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
                                     <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
                                 </svg>
-                            </div>
+                            </span>
                             <h3>Backend &amp; Data</h3>
                         </div>
                         <p>REST APIs, relational modeling, row-level security, and data querying.</p>
@@ -705,17 +699,17 @@
                         </div>
                     </div>
 
-                    <div class="skill-card spotlight-card reveal">
+                    <div class="skill-card reveal">
                         <div class="skill-card-head">
-                            <div class="skill-icon-wrap">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="1.8">
+                            <span class="skill-icon-wrap" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                     <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
                                 </svg>
-                            </div>
+                            </span>
                             <h3>Machine Learning</h3>
                         </div>
-                        <p>Supervised pipelines, model evaluation, tuning, and computer vision.</p>
+                        <p>Supervised pipelines, model evaluation, hyperparameter tuning, and segmentation.</p>
                         <div class="skill-tags">
                             <span>Machine Learning</span>
                             <span>scikit-learn</span>
@@ -726,19 +720,18 @@
                         </div>
                     </div>
 
-                    <div class="skill-card spotlight-card reveal">
+                    <div class="skill-card reveal">
                         <div class="skill-card-head">
-                            <div class="skill-icon-wrap">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="1.8">
-                                    <path
-                                        d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
-                                    </path>
+                            <span class="skill-icon-wrap" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="4 17 10 11 4 5"></polyline>
+                                    <line x1="12" y1="19" x2="20" y2="19"></line>
                                 </svg>
-                            </div>
+                            </span>
                             <h3>Developer Workflow</h3>
                         </div>
-                        <p>AI-assisted engineering, version control, cloud GPUs, and tracking.</p>
+                        <p>AI-assisted engineering, version control, cloud notebooks, and experiment tracking.</p>
                         <div class="skill-tags">
                             <span>Claude Code</span>
                             <span>Git &amp; GitHub</span>
@@ -753,24 +746,23 @@
         </section>
 
         <!-- EXPERIENCE & EDUCATION SECTION -->
-        <section class="section" id="about" data-section-name="Experience" data-section-step="4">
+        <section class="section" id="about">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="section-eyebrow">Experience &amp; Education</span>
-                    <h2 class="section-title">Startup Leadership, Roles &amp; Academics</h2>
+                    <span class="section-eyebrow">Experience &amp; education</span>
+                    <h2 class="section-title">Startup leadership, roles &amp; academics</h2>
                     <p class="section-subtitle">
-                        Leading product and frontend execution at Fensta, managing university innovation infrastructure,
-                        and pursuing B.Tech in Information Technology.
+                        Leading frontend and product direction at Fensta, managing university innovation
+                        infrastructure, and studying Information Technology.
                     </p>
                 </div>
 
                 <div class="about-layout">
-                    <!-- Experience Timeline Column -->
                     <div class="timeline reveal">
                         <div class="timeline-item">
                             <div class="timeline-marker"></div>
                             <div class="timeline-content">
-                                <span class="timeline-date">June 2026 – Present • Early-Stage Startup</span>
+                                <span class="timeline-date">June 2026 – Present · Early-Stage Startup</span>
                                 <h3>Product &amp; Design Lead — Fensta</h3>
                                 <p>
                                     Contributing to the development of a multi-role campus event management platform
@@ -797,7 +789,7 @@
                         <div class="timeline-item">
                             <div class="timeline-marker"></div>
                             <div class="timeline-content">
-                                <span class="timeline-date">2025 • Community Impact</span>
+                                <span class="timeline-date">2025 · Community</span>
                                 <h3>Volunteer — Pulse Polio Immunization Drive</h3>
                                 <p>
                                     Assisted healthcare workers with community outreach, beneficiary coordination, and
@@ -807,34 +799,34 @@
                         </div>
                     </div>
 
-                    <!-- Education & Engineering Focus Column -->
                     <div class="education-panel reveal">
-                        <div class="edu-card spotlight-card">
-                            <div class="edu-badge">🎓 Education</div>
+                        <div class="edu-card">
+                            <span class="card-kicker">Education</span>
                             <h3>B.Tech Information Technology</h3>
                             <p class="edu-school">CMR University, Bengaluru</p>
                             <div class="edu-meta">
-                                <span class="cgpa-pill">CGPA: 8.7 / 10</span>
-                                <span>Oct 2024 – Present • Third Year</span>
+                                <span class="cgpa-pill">CGPA 8.7 / 10</span>
+                                <span>Oct 2024 – Present · Third year</span>
                             </div>
                             <hr class="edu-divider">
                             <div class="edu-secondary">
                                 <div>
                                     <strong>PCMC</strong>
-                                    <p>Presidency PU College • 2021 – 2023</p>
+                                    <p>Presidency PU College · 2021 – 2023</p>
                                 </div>
                                 <span class="score-tag">85.5%</span>
                             </div>
                         </div>
 
-                        <div class="recruiter-note spotlight-card">
-                            <h3>What I Bring to an Engineering Team</h3>
+                        <div class="recruiter-note">
+                            <span class="card-kicker">Engineering focus</span>
+                            <h3>What I bring to a team</h3>
                             <ul class="check-list">
-                                <li><strong>Product + Frontend Ownership:</strong> Shipping multi-role React /
-                                    TanStack Start UIs and product direction at Fensta.</li>
-                                <li><strong>Data &amp; LLM Rigor:</strong> Audited 1,445 bilingual tickets and
+                                <li><strong>Product &amp; frontend ownership:</strong> Shipping multi-role React /
+                                    TanStack Start interfaces and product direction at Fensta.</li>
+                                <li><strong>Data &amp; LLM rigor:</strong> Audited 1,445 bilingual tickets and
                                     fine-tuned 3B QLoRA models to 98.9% field accuracy.</li>
-                                <li><strong>End-to-End Execution:</strong> Moving cleanly from FastAPI, SQLite, and
+                                <li><strong>End-to-end delivery:</strong> Moving cleanly from FastAPI, SQLite, and
                                     Supabase backends to Flutter apps and deployed RAG tools.</li>
                             </ul>
                         </div>
@@ -843,21 +835,21 @@
             </div>
         </section>
 
-        <!-- CONTACT / CTA SECTION (Goal-Gradient Finish Line + Hick's Law Focused Actions) -->
-        <section class="section contact-section" id="contact" data-section-name="Contact" data-section-step="5">
+        <!-- CONTACT SECTION -->
+        <section class="section contact-section" id="contact">
             <div class="container">
                 <div class="contact-card reveal">
-                    <span class="section-eyebrow">Final Step • Let's Connect</span>
-                    <h2 class="contact-title">Hiring for AI/ML, Full-Stack, or Software Engineering?</h2>
+                    <span class="section-eyebrow">Contact</span>
+                    <h2 class="contact-title">Hiring for AI/ML, Full-Stack, or Software Engineering</h2>
                     <p class="contact-desc">
-                        I'm actively looking for <strong>AI/ML, Full-Stack, and Software Engineering
-                            internships</strong>. One click to email or grab my resume—I reply within 24 hours.
+                        I am actively looking for AI/ML, Full-Stack, and Software Engineering internships. Reach out
+                        directly by email or download my resume below.
                     </p>
 
                     <div class="contact-actions">
                         <a href="mailto:mohammedbaqar841@gmail.com" class="btn btn-primary btn-lg">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8">
                                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
                                 </path>
                                 <polyline points="22,6 12,13 2,6"></polyline>
@@ -867,12 +859,11 @@
 
                         <button type="button" class="btn btn-secondary btn-lg copy-email-btn"
                             data-email="mohammedbaqar841@gmail.com">
-                            <span class="copy-label">Copy Email</span>
+                            <span class="copy-label">Copy email</span>
                         </button>
 
-                        <a href="assets/Resume.pdf" download="Mohammed_Baqar_Resume.pdf"
-                            class="btn btn-ghost btn-lg">
-                            <span>Download Resume</span>
+                        <a href="assets/Resume.pdf" download="Mohammed_Baqar_Resume.pdf" class="btn btn-quiet btn-lg">
+                            <span>Download resume</span>
                         </a>
                     </div>
                 </div>
@@ -888,43 +879,41 @@
                     <span class="brand-mark">MB</span>
                     <span class="brand-text">Mohammed Baqar</span>
                 </a>
-                <p>AI/ML &amp; Software Engineering • Product &amp; Design Lead @ Fensta • +91 7483436577</p>
+                <p>AI/ML &amp; Software Engineering · Product &amp; Design Lead at Fensta · +91 7483436577</p>
             </div>
 
             <div class="footer-links">
                 <a href="#work">Projects</a>
-                <a href="#sandbox">AI Demo</a>
+                <a href="#sandbox">Model demo</a>
                 <a href="#skills">Skills</a>
                 <a href="#about">Experience</a>
                 <a href="assets/Resume.pdf" download="Mohammed_Baqar_Resume.pdf">Resume</a>
             </div>
 
             <div class="footer-socials">
-                <a href="https://github.com/MohammedBaqar0223" target="_blank" rel="noopener noreferrer"
-                    aria-label="GitHub">GitHub</a>
-                <a href="https://huggingface.co/MohBaq" target="_blank" rel="noopener noreferrer"
-                    aria-label="Hugging Face">Hugging Face</a>
-                <a href="https://www.linkedin.com/in/mohammedbaqar/" target="_blank" rel="noopener noreferrer"
-                    aria-label="LinkedIn">LinkedIn</a>
+                <a href="https://github.com/MohammedBaqar0223" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://huggingface.co/MohBaq" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+                <a href="https://www.linkedin.com/in/mohammedbaqar/" target="_blank"
+                    rel="noopener noreferrer">LinkedIn</a>
             </div>
         </div>
         <div class="container footer-bottom">
-            <p>© 2026 Mohammed Baqar. All rights reserved.</p>
+            <p>© 2026 Mohammed Baqar</p>
         </div>
     </footer>
 
     <!-- Scroll To Top Button -->
     <button id="scrollTopBtn" aria-label="Scroll to top" title="Back to top">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <polyline points="18 15 12 9 6 15"></polyline>
         </svg>
     </button>
 
     <!-- Toast Notification -->
-    <div class="toast" id="toast" role="status" aria-live="polite">Email copied to clipboard!</div>
+    <div class="toast" id="toast" role="status" aria-live="polite">Email copied to clipboard</div>
 
-    <script src="script.js?v=7"></script>
+    <script src="script.js?v=8"></script>
 </body>
 
 </html>

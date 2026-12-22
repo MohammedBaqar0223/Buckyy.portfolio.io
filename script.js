@@ -1,38 +1,61 @@
 /* ==========================================================================
    Mohammed Baqar — Refined Interactive Portfolio Script
-   UX Laws Applied: Hick's Law, Postel's Law, Tesler's Law,
-   Goal-Gradient Effect, and Doherty Threshold (< 400ms responsiveness)
+   Zero layout shift · Persistent Light/Dark Theme · Sub-400ms interactions
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
+    initThemeToggle();
     initScrollAndJourney();
     initMobileMenu();
-    initTypewriter();
     initRevealAndCounters();
-    initSpotlightCards();
     initProjectFilters();
     initCopyEmail();
     initModelSandbox();
 });
 
 /* --------------------------------------------------------------------------
-   1. Scroll Progress, Active Nav & Goal-Gradient Journey Indicator
+   1. Persistent Light / Dark Theme Toggle
+   -------------------------------------------------------------------------- */
+function initThemeToggle() {
+    const toggleBtn = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const saved = localStorage.getItem('portfolio-theme');
+
+    if (saved === 'light' || saved === 'dark') {
+        root.setAttribute('data-theme', saved);
+    }
+
+    if (!toggleBtn) return;
+
+    toggleBtn.addEventListener('click', () => {
+        const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try {
+            localStorage.setItem('portfolio-theme', next);
+        } catch {
+            // Ignore storage errors in private mode
+        }
+    });
+}
+
+/* --------------------------------------------------------------------------
+   2. Scroll Progress, Active Nav & Goal-Gradient Journey Indicator
    -------------------------------------------------------------------------- */
 function initScrollAndJourney() {
     const progress = document.getElementById('scrollProgress');
-    const header = document.getElementById('siteHeader');
     const scrollTopBtn = document.getElementById('scrollTopBtn');
     const journeyPill = document.getElementById('journeyPill');
     const sections = document.querySelectorAll('main section[id]');
     const navLinks = document.querySelectorAll('.nav-link');
 
     const stepLabels = {
-        home: { step: 1, text: '1 / 5 • Overview', done: false },
-        work: { step: 2, text: '2 / 5 • Projects', done: false },
-        sandbox: { step: 3, text: '3 / 5 • AI Demo', done: false },
-        skills: { step: 4, text: '4 / 5 • Skills', done: false },
-        about: { step: 4, text: '4 / 5 • Experience', done: false },
-        contact: { step: 5, text: '5 / 5 • Ready to Connect ✓', done: true }
+        home: { text: '1 / 5 · Overview', done: false },
+        work: { text: '2 / 5 · Projects', done: false },
+        sandbox: { text: '3 / 5 · Model demo', done: false },
+        skills: { text: '4 / 5 · Skills', done: false },
+        about: { text: '4 / 5 · Experience', done: false },
+        contact: { text: '5 / 5 · Contact', done: true }
     };
 
     const onScroll = () => {
@@ -41,7 +64,6 @@ function initScrollAndJourney() {
         const pct = docHeight > 0 ? Math.min(100, (scrollY / docHeight) * 100) : 0;
 
         if (progress) progress.style.width = `${pct}%`;
-        if (header) header.classList.toggle('scrolled', scrollY > 20);
         if (scrollTopBtn) scrollTopBtn.classList.toggle('visible', scrollY > 400);
 
         let currentId = 'home';
@@ -51,12 +73,10 @@ function initScrollAndJourney() {
             }
         });
 
-        // Snap to final step when near page bottom
         if (pct > 94) currentId = 'contact';
 
         navLinks.forEach((link) => {
-            const target = link.getAttribute('href');
-            link.classList.toggle('active', target === `#${currentId}`);
+            link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
         });
 
         if (journeyPill && stepLabels[currentId]) {
@@ -77,7 +97,7 @@ function initScrollAndJourney() {
 }
 
 /* --------------------------------------------------------------------------
-   2. Forgiving Mobile Navigation Drawer (Postel's Law: Escape & Outside Click)
+   3. Forgiving Mobile Navigation Drawer
    -------------------------------------------------------------------------- */
 function initMobileMenu() {
     const btn = document.getElementById('mobileMenuBtn');
@@ -102,52 +122,7 @@ function initMobileMenu() {
 }
 
 /* --------------------------------------------------------------------------
-   3. Hero Role Typewriter
-   -------------------------------------------------------------------------- */
-function initTypewriter() {
-    const el = document.getElementById('typewriterText');
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const phrases = [
-        'Product & Frontend @ Fensta',
-        'Fine-Tuning Open-Source LLMs',
-        'Deployed RAG & AI Pipelines',
-        'Full-Stack & Flutter Products'
-    ];
-
-    let phraseIdx = 0;
-    let charIdx = phrases[0].length;
-    let isDeleting = true;
-
-    const tick = () => {
-        const current = phrases[phraseIdx];
-        if (isDeleting) {
-            charIdx--;
-            el.textContent = current.substring(0, charIdx);
-            if (charIdx === 0) {
-                isDeleting = false;
-                phraseIdx = (phraseIdx + 1) % phrases.length;
-                setTimeout(tick, 220);
-                return;
-            }
-            setTimeout(tick, 28);
-        } else {
-            charIdx++;
-            el.textContent = current.substring(0, charIdx);
-            if (charIdx === current.length) {
-                isDeleting = true;
-                setTimeout(tick, 2000);
-                return;
-            }
-            setTimeout(tick, 48);
-        }
-    };
-
-    setTimeout(tick, 1800);
-}
-
-/* --------------------------------------------------------------------------
-   4. Sub-400ms Scroll Reveal & Metric Counters (Doherty Threshold)
+   4. Sub-400ms Entrance & Tabular Metric Counters
    -------------------------------------------------------------------------- */
 function initRevealAndCounters() {
     const reveals = document.querySelectorAll('.reveal');
@@ -159,7 +134,7 @@ function initRevealAndCounters() {
 
         const target = parseFloat(counter.dataset.target || '0');
         const decimals = parseInt(counter.dataset.decimals || '0', 10);
-        const duration = 350; // Strictly under 400ms Doherty Threshold
+        const duration = 320;
         const start = performance.now();
 
         const update = (now) => {
@@ -199,27 +174,14 @@ function initRevealAndCounters() {
                 }
             });
         },
-        { threshold: 0.08 }
+        { threshold: 0.06 }
     );
 
     reveals.forEach((el) => observer.observe(el));
 }
 
 /* --------------------------------------------------------------------------
-   5. Mouse Spotlight Glow on Cards
-   -------------------------------------------------------------------------- */
-function initSpotlightCards() {
-    document.querySelectorAll('.spotlight-card').forEach((card) => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-        });
-    });
-}
-
-/* --------------------------------------------------------------------------
-   6. Hick's Law Project Filtering (Default: Top 4 Featured, 1-click to All 8)
+   5. Hick's Law Project Filtering (Default: Top 4 Featured)
    -------------------------------------------------------------------------- */
 function initProjectFilters() {
     const tabs = document.querySelectorAll('.filter-tab');
@@ -243,8 +205,8 @@ function initProjectFilters() {
         if (toggleBtn) {
             const showingAll = filter === 'all';
             toggleBtn.querySelector('span').textContent = showingAll
-                ? 'Show Featured 4 Projects'
-                : 'Show All 8 Projects';
+                ? 'Show featured 4 projects'
+                : 'Show all 8 projects';
             toggleBtn.dataset.state = showingAll ? 'all' : 'filtered';
         }
     };
@@ -264,7 +226,7 @@ function initProjectFilters() {
 }
 
 /* --------------------------------------------------------------------------
-   7. One-Click Copy Email + Toast (Tesler's Law: Zero Friction)
+   6. One-Click Copy Utility + Toast
    -------------------------------------------------------------------------- */
 function showToast(msg) {
     const toast = document.getElementById('toast');
@@ -272,7 +234,7 @@ function showToast(msg) {
     toast.textContent = msg;
     toast.classList.add('show');
     clearTimeout(window.__toastTimer);
-    window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+    window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
 }
 
 async function copyText(text) {
@@ -298,22 +260,18 @@ function initCopyEmail() {
             await copyText(email);
 
             if (label) {
-                label.textContent = 'Copied ✓';
+                label.textContent = 'Copied';
                 setTimeout(() => {
                     label.textContent = originalText;
                 }, 1800);
             }
-            showToast(`Copied ${email} to clipboard!`);
+            showToast(`Copied ${email}`);
         });
     });
 }
 
 /* --------------------------------------------------------------------------
-   8. Interactive Fine-Tuned LLM Sandbox
-      - Postel's Law: Forgiving input normalization + Ctrl/Cmd+Enter + empty auto-fill
-      - Tesler's Law: Smart cross-model intent detection hint + 1-click Copy JSON
-      - Goal-Gradient: 1/2 -> 2/2 models explored progress bar
-      - Doherty Threshold: < 220ms streaming + live latency readout
+   7. Interactive Fine-Tuned LLM Preview (Postel's + Tesler's + Doherty <400ms)
    -------------------------------------------------------------------------- */
 function initModelSandbox() {
     const tabs = document.querySelectorAll('.sandbox-tab');
@@ -337,17 +295,17 @@ function initModelSandbox() {
 
     const MODELS = {
         triage: {
-            label: 'Sample Support Ticket (English / Hinglish)',
-            badge: 'Adapter: Qwen2.5-3B • 4-bit QLoRA',
+            label: 'Support ticket input (English / Hinglish)',
+            badge: 'Qwen2.5-3B · 4-bit QLoRA',
             repoUrl: 'https://github.com/MohammedBaqar0223/Nimbus_Pay',
-            repoText: 'Inspect Adapter on GitHub ↗',
-            termTitle: 'triage_prediction.json • 100% Valid JSON',
-            metaLeft: 'Quantization: 4-bit NF4 (QLoRA)',
-            metaRight: 'Eval: 93.5% Exact Match • 98.9% Field Acc',
+            repoText: 'View adapter on GitHub ↗',
+            termTitle: 'triage_prediction.json · 100% valid JSON',
+            metaLeft: '4-bit NF4 QLoRA',
+            metaRight: '93.5% exact match · 98.9% field acc',
             presets: [
                 {
-                    title: 'Hinglish UPI Failure',
-                    input: 'Bhai mera UPI payment ₹2,499 cut gaya account se par Nimbus Pay pe order abhi bhi payment pending dikha raha hai. Urgent refund ya confirm karo!',
+                    title: 'Hinglish UPI failure',
+                    input: 'Bhai mera UPI payment ₹2,499 cut gaya account se par Nimbus Pay pe order abhi bhi payment pending dikha raha hai. Urgent refund ya confirm karo.',
                     output: {
                         ticket_language: 'hinglish',
                         category: 'payment_dispute',
@@ -361,7 +319,7 @@ function initModelSandbox() {
                     }
                 },
                 {
-                    title: 'Double Card Charge',
+                    title: 'Double card charge',
                     input: 'I was charged twice ($49.00 x 2) on my Visa ending 4421 for monthly Pro subscription invoice #INV-8841. Please reverse the duplicate charge.',
                     output: {
                         ticket_language: 'english',
@@ -376,7 +334,7 @@ function initModelSandbox() {
                     }
                 },
                 {
-                    title: 'KYC Stuck (Hinglish)',
+                    title: 'KYC verification delay',
                     input: 'Mera PAN aur Aadhaar upload kiye 3 din ho gaye, merchant settlement hold pe hai. Kab tak approve hoga?',
                     output: {
                         ticket_language: 'hinglish',
@@ -393,16 +351,16 @@ function initModelSandbox() {
             ]
         },
         pricing: {
-            label: 'Curated Product Title & Description',
-            badge: 'Adapter: MohBaq/pristy • Llama-3.2-3B QLoRA',
+            label: 'Product title & description',
+            badge: 'Llama-3.2-3B · QLoRA',
             repoUrl: 'https://huggingface.co/MohBaq/pristy-2026-11-08_03.03.26',
-            repoText: 'Open Adapter on Hugging Face 🤗 ↗',
-            termTitle: 'price_inference.json • Llama-3.2-3B QLoRA',
-            metaLeft: 'Base: meta-llama/Llama-3.2-3B',
-            metaRight: 'Method: QLoRA Adapter • Baseline Evaluated',
+            repoText: 'View adapter on Hugging Face ↗',
+            termTitle: 'price_inference.json · Llama-3.2-3B QLoRA',
+            metaLeft: 'meta-llama/Llama-3.2-3B',
+            metaRight: 'QLoRA adapter · baseline evaluated',
             presets: [
                 {
-                    title: 'ANC Headphones',
+                    title: 'ANC headphones',
                     input: 'Sony WH-Class Over-Ear Wireless Noise Cancelling Headphones — 30-Hour Battery Life, Multipoint Bluetooth 5.3, USB-C Fast Charge, Foldable Carry Case',
                     output: {
                         model: 'MohBaq/pristy-llama-3.2-3b-qlora',
@@ -415,7 +373,7 @@ function initModelSandbox() {
                     }
                 },
                 {
-                    title: 'Mechanical Keyboard',
+                    title: 'Mechanical keyboard',
                     input: '75% Gasket-Mount Wireless Mechanical Keyboard, CNC Aluminum Frame, Hot-Swappable Linear Switches, PBT Keycaps, Tri-Mode 2.4GHz/BT/Wired RGB',
                     output: {
                         model: 'MohBaq/pristy-llama-3.2-3b-qlora',
@@ -428,7 +386,7 @@ function initModelSandbox() {
                     }
                 },
                 {
-                    title: 'Espresso Machine',
+                    title: 'Espresso machine',
                     input: '15-Bar Brushed Stainless Steel Semi-Automatic Espresso Maker with Commercial Steam Wand, PID Temperature Control, and 58mm Portafilter',
                     output: {
                         model: 'MohBaq/pristy-llama-3.2-3b-qlora',
@@ -452,7 +410,7 @@ function initModelSandbox() {
     const updateProgress = () => {
         const count = exploredModels.size;
         if (progressText) {
-            progressText.textContent = count === 2 ? '2 / 2 models explored ✓' : '1 / 2 models explored';
+            progressText.textContent = `${count} / 2 models explored`;
         }
         if (progressFill) {
             progressFill.style.width = `${(count / 2) * 100}%`;
@@ -475,7 +433,6 @@ function initModelSandbox() {
         );
     };
 
-    // Doherty Threshold: Complete full token stream within ~180ms (< 400ms)
     const streamOutput = (obj) => {
         clearInterval(streamTimer);
         const t0 = performance.now();
@@ -484,13 +441,13 @@ function initModelSandbox() {
 
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             outputEl.innerHTML = syntaxHighlightJson(obj);
-            if (latencyBadge) latencyBadge.textContent = '⚡ 12ms';
+            if (latencyBadge) latencyBadge.textContent = '12ms';
             return;
         }
 
         let i = 0;
-        const frames = 11; // 11 * 16ms = ~176ms total
-        const step = Math.max(12, Math.ceil(raw.length / frames));
+        const frames = 10;
+        const step = Math.max(14, Math.ceil(raw.length / frames));
         outputEl.textContent = '';
 
         streamTimer = setInterval(() => {
@@ -499,21 +456,20 @@ function initModelSandbox() {
                 clearInterval(streamTimer);
                 outputEl.innerHTML = syntaxHighlightJson(obj);
                 const elapsed = Math.max(48, Math.round(performance.now() - t0));
-                if (latencyBadge) latencyBadge.textContent = `⚡ ${elapsed}ms`;
+                if (latencyBadge) latencyBadge.textContent = `${elapsed}ms`;
             } else {
                 outputEl.textContent = raw.slice(0, i) + '▋';
             }
         }, 16);
     };
 
-    // Postel's Law: Liberal input cleaning & smart cross-model detection
     const checkSmartHint = (cleanText) => {
         if (!hintRow) return;
         const looksLikeProduct = /\b(headphones|keyboard|espresso|laptop|monitor|bluetooth|wireless|usb-c|stainless|inches|gb|mah|camera)\b/i.test(cleanText);
         const looksLikeTicket = /\b(refund|upi|charged|debited|bhai|mera|order|invoice|kyc|crash|otp|failed|stuck|payment)\b/i.test(cleanText);
 
         if (activeModelKey === 'triage' && looksLikeProduct && !looksLikeTicket) {
-            hintRow.innerHTML = `<span>Looks like a product listing.</span><button type="button" class="hint-switch-btn">Switch to Price Predictor →</button>`;
+            hintRow.innerHTML = `<span>Looks like a product listing</span><button type="button" class="hint-switch-btn">Switch to price prediction →</button>`;
             hintRow.querySelector('button').addEventListener('click', () => {
                 const text = inputEl.value;
                 loadModel('pricing', false);
@@ -521,7 +477,7 @@ function initModelSandbox() {
                 runInference();
             });
         } else if (activeModelKey === 'pricing' && looksLikeTicket && !looksLikeProduct) {
-            hintRow.innerHTML = `<span>Looks like a support ticket.</span><button type="button" class="hint-switch-btn">Switch to Ticket Triage →</button>`;
+            hintRow.innerHTML = `<span>Looks like a support ticket</span><button type="button" class="hint-switch-btn">Switch to ticket triage →</button>`;
             hintRow.querySelector('button').addEventListener('click', () => {
                 const text = inputEl.value;
                 loadModel('triage', false);
@@ -568,17 +524,17 @@ function initModelSandbox() {
         const drivers = [];
         if (/\b(pro|ultra|max|commercial|cnc|titanium|stainless|leather)\b/i.test(clean)) {
             base += 95;
-            drivers.push('Premium Build / Tier');
+            drivers.push('Premium build / tier');
         }
         if (/\b(wireless|bluetooth|wifi|anc|noise cancelling|smart|rgb|usb-c)\b/i.test(clean)) {
             base += 55;
-            drivers.push('Wireless / Smart Features');
+            drivers.push('Wireless / smart features');
         }
         if (/\b(laptop|monitor|gpu|iphone|camera|espresso|drone|macbook|tv)\b/i.test(clean)) {
             base += 240;
-            drivers.push('High-Ticket Hardware');
+            drivers.push('High-ticket hardware');
         }
-        if (drivers.length === 0) drivers.push('Curated Text & Spec Signals');
+        if (drivers.length === 0) drivers.push('Curated text & spec signals');
 
         const predicted = Number(base.toFixed(2));
         return {
@@ -593,7 +549,6 @@ function initModelSandbox() {
 
     const runInference = () => {
         let val = inputEl.value.trim();
-        // Postel's Law: Never error on empty input—gracefully auto-run first preset
         if (!val) {
             val = MODELS[activeModelKey].presets[0].input;
             inputEl.value = val;
@@ -647,7 +602,6 @@ function initModelSandbox() {
     tabs.forEach((tab) => tab.addEventListener('click', () => loadModel(tab.dataset.model)));
     runBtn.addEventListener('click', runInference);
 
-    // Postel's Law: Forgiving keyboard shortcut Ctrl/Cmd + Enter
     inputEl.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
             e.preventDefault();
@@ -659,9 +613,9 @@ function initModelSandbox() {
         copyJsonBtn.addEventListener('click', async () => {
             if (!lastJsonString) return;
             await copyText(lastJsonString);
-            copyJsonBtn.textContent = 'Copied ✓';
+            copyJsonBtn.textContent = 'Copied';
             setTimeout(() => { copyJsonBtn.textContent = 'Copy JSON'; }, 1600);
-            showToast('Copied structured JSON output!');
+            showToast('Copied structured JSON');
         });
     }
 
