@@ -7,7 +7,9 @@ document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
     initScrollAndJourney();
     initMobileMenu();
+    initTypewriter();
     initRevealAndCounters();
+    initSpotlightCards();
     initProjectFilters();
     initCopyEmail();
     initModelSandbox();
@@ -118,6 +120,64 @@ function initMobileMenu() {
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeMenu();
+    });
+}
+
+/* --------------------------------------------------------------------------
+   3b. Dedicated Next-Line Hero Typewriter (Zero Layout Shift)
+   -------------------------------------------------------------------------- */
+function initTypewriter() {
+    const el = document.getElementById('typewriterText');
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const phrases = [
+        'Fine-Tuning Open-Source LLMs',
+        'Product & Frontend @ Fensta',
+        'Deployed RAG & AI Pipelines',
+        'Full-Stack & Flutter Products'
+    ];
+
+    let phraseIdx = 0;
+    let charIdx = phrases[0].length;
+    let isDeleting = true;
+
+    const tick = () => {
+        const current = phrases[phraseIdx];
+        if (isDeleting) {
+            charIdx--;
+            el.textContent = current.substring(0, charIdx);
+            if (charIdx === 0) {
+                isDeleting = false;
+                phraseIdx = (phraseIdx + 1) % phrases.length;
+                setTimeout(tick, 220);
+                return;
+            }
+            setTimeout(tick, 28);
+        } else {
+            charIdx++;
+            el.textContent = current.substring(0, charIdx);
+            if (charIdx === current.length) {
+                isDeleting = true;
+                setTimeout(tick, 2000);
+                return;
+            }
+            setTimeout(tick, 48);
+        }
+    };
+
+    setTimeout(tick, 1800);
+}
+
+/* --------------------------------------------------------------------------
+   3c. Subtle Mouse Spotlight on Cards
+   -------------------------------------------------------------------------- */
+function initSpotlightCards() {
+    document.querySelectorAll('.project-card, .skill-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
     });
 }
 

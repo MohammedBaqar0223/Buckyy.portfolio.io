@@ -343,6 +343,7 @@ textarea:focus-visible {
 
 .btn-primary:hover {
     background: var(--btn-primary-hover);
+    transform: translateY(-2px);
 }
 
 .btn-secondary {
@@ -353,6 +354,7 @@ textarea:focus-visible {
 
 .btn-secondary:hover {
     background: var(--bg-elevated);
+    transform: translateY(-2px);
 }
 
 .btn-quiet {
@@ -400,6 +402,14 @@ textarea:focus-visible {
     border-radius: 50%;
     background: var(--semantic-live);
     flex-shrink: 0;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65);
+    animation: pulseLive 2.2s infinite;
+}
+
+@keyframes pulseLive {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+    70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
 
 .hero-title {
@@ -408,15 +418,43 @@ textarea:focus-visible {
     line-height: 1.12;
     letter-spacing: -0.03em;
     color: var(--text-primary);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .hero-role {
     font-size: 17px;
     font-weight: 500;
     color: var(--text-secondary);
-    margin-bottom: 20px;
+    margin-bottom: 6px;
     line-height: 1.5;
+}
+
+/* Dedicated single-line container — locked height prevents any vertical page jump */
+.hero-typing-line {
+    display: flex;
+    align-items: center;
+    height: 28px;
+    min-height: 28px;
+    line-height: 28px;
+    margin-bottom: 20px;
+    white-space: nowrap;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--accent);
+}
+
+.typewriter-cursor {
+    display: inline-block;
+    margin-left: 2px;
+    color: var(--accent);
+    animation: cursorBlink 0.9s step-end infinite;
+}
+
+@keyframes cursorBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
 }
 
 .hero-description {
@@ -652,6 +690,8 @@ textarea:focus-visible {
 }
 
 .project-card {
+    position: relative;
+    overflow: hidden;
     background: var(--bg-surface);
     border: 1px solid var(--border-hairline);
     border-radius: var(--radius-lg);
@@ -660,11 +700,35 @@ textarea:focus-visible {
     flex-direction: column;
     gap: 14px;
     height: 100%;
-    transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+    transition: transform var(--dur-base) var(--ease),
+        border-color var(--dur-base) var(--ease),
+        box-shadow var(--dur-base) var(--ease);
+}
+
+.project-card::before,
+.skill-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--accent-soft),
+        transparent 45%
+    );
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease);
+    pointer-events: none;
+}
+
+.project-card:hover::before,
+.skill-card:hover::before {
+    opacity: 1;
 }
 
 .project-card:hover {
+    transform: translateY(-3px);
     border-color: var(--border-strong);
+    box-shadow: var(--shadow-soft);
 }
 
 .project-card.hidden-card {
@@ -1134,6 +1198,8 @@ textarea:focus-visible {
 }
 
 .skill-card {
+    position: relative;
+    overflow: hidden;
     grid-column: span 2;
     background: var(--bg-surface);
     border: 1px solid var(--border-hairline);
@@ -1143,10 +1209,11 @@ textarea:focus-visible {
     flex-direction: column;
     gap: 12px;
     height: 100%;
-    transition: border-color var(--dur-fast) var(--ease);
+    transition: transform var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease);
 }
 
 .skill-card:hover {
+    transform: translateY(-3px);
     border-color: var(--border-strong);
 }
 
